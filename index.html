@@ -2083,8 +2083,8 @@ document.querySelectorAll('.about-more-btn').forEach(function(button) {
 });
 </script>
 
-  <!-- =========================
-       FIREBASE + FIRESTORE SETUP
+    <!-- =========================
+       FIREBASE + FIRESTORE SETUP (NO EMAIL / DIRECT SAVE)
   ========================== -->
 
   <script type="module">
@@ -2115,10 +2115,11 @@ document.querySelectorAll('.about-more-btn').forEach(function(button) {
     const analytics = getAnalytics(app);
     const db = getFirestore(app);
 
-    // Reusable Firestore Helper Functions (অন্য ফাংশন থেকে কল করার জন্য)
     async function saveToFirestore(collectionName, dataObj) {
       const docRef = await addDoc(collection(db, collectionName), {
         ...dataObj,
+        status: dataObj.status || "new",
+        isSeen: false,
         createdAt: serverTimestamp()
       });
       return docRef.id;
@@ -2145,7 +2146,6 @@ document.querySelectorAll('.about-more-btn').forEach(function(button) {
       await deleteDoc(docRef);
     }
 
-    // গ্লোবাল হেল্পার হিসেবে সংরক্ষণ যাতে আপনার বিদ্যমান নন-মডিউল কোডও ব্যবহার করতে পারে
     window.mTechFirebase = {
       app,
       analytics,
@@ -2156,22 +2156,26 @@ document.querySelectorAll('.about-more-btn').forEach(function(button) {
       deleteFromFirestore
     };
 
-    // Software Order ফর্ম সাবমিট হলে Firestore-এ সেভ + FormSubmit সাবমিশন অক্ষত রাখা
     const softwareOrderFormEl = document.getElementById("softwareOrderForm");
     if (softwareOrderFormEl) {
+      softwareOrderFormEl.removeAttribute("action");
+      softwareOrderFormEl.removeAttribute("method");
+
+      let statusBox = document.getElementById("orderSubmitStatus");
+      if (!statusBox) {
+        statusBox = document.createElement("div");
+        statusBox.id = "orderSubmitStatus";
+        statusBox.style.cssText =
+          "display:none; margin-top:14px; padding:14px 16px; border-radius:12px; font-size:14px; font-weight:600; line-height:1.6;";
+        softwareOrderFormEl.appendChild(statusBox);
+      }
+
       softwareOrderFormEl.addEventListener("submit", async function (event) {
-        const emailInput = document.getElementById("customerEmail");
-        const replyToInput = document.getElementById("orderReplyTo");
-        if (replyToInput && emailInput) {
-          replyToInput.value = emailInput.value;
-        }
-
-        // যদি ইতিমধ্যেই Firestore-এ সেভ হয়ে থাকে, তবে স্বাভাবিক FormSubmit চলতে দিন
-        if (softwareOrderFormEl.dataset.firestoreSaved === "true") {
-          return;
-        }
-
         event.preventDefault();
+
+        const isBn = document.documentElement.lang === "bn";
+        const submitBtn = document.getElementById("submitOrderBtn");
+        const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
 
         const orderData = {
           customerName: (document.getElementById("customerName")?.value || "").trim(),
@@ -2185,29 +2189,42 @@ document.querySelectorAll('.about-more-btn').forEach(function(button) {
           deliveryTime: document.getElementById("deliveryTime")?.value || "",
           additionalInfo: (document.getElementById("additionalInfo")?.value || "").trim(),
           language: document.documentElement.lang || "en",
+          status: "new",
+          isSeen: false,
           sourcePage: window.location.href
         };
-
-        const submitBtn = document.getElementById("submitOrderBtn");
-        const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
 
         try {
           if (submitBtn) {
             submitBtn.disabled = true;
-            submitBtn.textContent =
-              document.documentElement.lang === "bn" ? "সংরক্ষণ হচ্ছে..." : "Saving...";
+            submitBtn.textContent = isBn ? "অর্ডার সংরক্ষণ হচ্ছে..." : "Submitting Order...";
           }
 
           await saveToFirestore("software_orders", orderData);
+
+          statusBox.style.display = "block";
+          statusBox.style.background = "rgba(16, 185, 129, 0.16)";
+          statusBox.style.border = "1px solid rgba(16, 185, 129, 0.45)";
+          statusBox.style.color = "#6ee7b7";
+          statusBox.textContent = isBn
+            ? "ধন্যবাদ! আপনার সফটওয়্যার অর্ডার সফলভাবে সংরক্ষিত হয়েছে। আমাদের টিম শীঘ্রই যোগাযোগ করবে।"
+            : "Thank you! Your software order has been saved successfully. Our team will contact you soon.";
+
+          softwareOrderFormEl.reset();
         } catch (err) {
           console.error("Firestore save error:", err);
+          statusBox.style.display = "block";
+          statusBox.style.background = "rgba(239, 68, 68, 0.16)";
+          statusBox.style.border = "1px solid rgba(239, 68, 68, 0.45)";
+          statusBox.style.color = "#fca5a5";
+          statusBox.textContent = isBn
+            ? "দুঃখিত! অর্ডার সেভ করতে সমস্যা হয়েছে। ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।"
+            : "Sorry! Failed to save your order. Please check your connection and try again.";
         } finally {
-          softwareOrderFormEl.dataset.firestoreSaved = "true";
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = originalBtnHtml;
           }
-          softwareOrderFormEl.submit();
         }
       });
     }
