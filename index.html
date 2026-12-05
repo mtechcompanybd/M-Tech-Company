@@ -245,33 +245,33 @@
     }
 
     .order-points div {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 13px;
-  line-height: 1.6;
-  opacity: 0.88;
-}
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+      opacity: 0.88;
+    }
 
-.order-points div > span:first-child {
-  flex: 0 0 24px;
-  width: 24px;
-  height: 24px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.08);
-  font-size: 12px;
-}
+    .order-points div > span:first-child {
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      font-size: 12px;
+    }
 
-.order-points div > span:last-child {
-  flex: 1;
-  min-width: 0;
-  white-space: normal;
-  word-break: normal;
-  overflow-wrap: break-word;
-}
+    .order-points div > span:last-child {
+      flex: 1;
+      min-width: 0;
+      white-space: normal;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
 
     /* FORM */
 
@@ -510,8 +510,8 @@
         >
 
         <span>
-    M Tech BD
-</span>
+          M Tech BD
+        </span>
 
       </a>
 
@@ -1412,8 +1412,8 @@
   action="https://formsubmit.co/mtechcompanybd@gmail.com"
   method="POST"
             >
-            
-          
+
+
             <input
   type="hidden"
   name="_subject"
@@ -1885,7 +1885,7 @@
 
              <a href="tel:+8801912709914">
     +8801912709914
-</a> 
+</a>
 
             </div>
 
@@ -2083,6 +2083,136 @@ document.querySelectorAll('.about-more-btn').forEach(function(button) {
   });
 });
 </script>
+
+  <!-- =========================
+       FIREBASE + FIRESTORE SETUP
+  ========================== -->
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      doc,
+      updateDoc,
+      deleteDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBrotqtFcVG8eiu_qCFjhdyvo_VxGBgQJc",
+      authDomain: "m-tech-company-43756.firebaseapp.com",
+      projectId: "m-tech-company-43756",
+      storageBucket: "m-tech-company-43756.firebasestorage.app",
+      messagingSenderId: "180135949126",
+      appId: "1:180135949126:web:b9f46acc0c0765ccda2b47",
+      measurementId: "G-C0WFW6Z3HV"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getFirestore(app);
+
+    // Reusable Firestore Helper Functions (অন্য ফাংশন থেকে কল করার জন্য)
+    async function saveToFirestore(collectionName, dataObj) {
+      const docRef = await addDoc(collection(db, collectionName), {
+        ...dataObj,
+        createdAt: serverTimestamp()
+      });
+      return docRef.id;
+    }
+
+    async function fetchFromFirestore(collectionName) {
+      const snapshot = await getDocs(collection(db, collectionName));
+      return snapshot.docs.map((item) => ({
+        id: item.id,
+        ...item.data()
+      }));
+    }
+
+    async function updateInFirestore(collectionName, docId, updatedObj) {
+      const docRef = doc(db, collectionName, docId);
+      await updateDoc(docRef, {
+        ...updatedObj,
+        updatedAt: serverTimestamp()
+      });
+    }
+
+    async function deleteFromFirestore(collectionName, docId) {
+      const docRef = doc(db, collectionName, docId);
+      await deleteDoc(docRef);
+    }
+
+    // গ্লোবাল হেল্পার হিসেবে সংরক্ষণ যাতে আপনার বিদ্যমান নন-মডিউল কোডও ব্যবহার করতে পারে
+    window.mTechFirebase = {
+      app,
+      analytics,
+      db,
+      saveToFirestore,
+      fetchFromFirestore,
+      updateInFirestore,
+      deleteFromFirestore
+    };
+
+    // Software Order ফর্ম সাবমিট হলে Firestore-এ সেভ + FormSubmit সাবমিশন অক্ষত রাখা
+    const softwareOrderFormEl = document.getElementById("softwareOrderForm");
+    if (softwareOrderFormEl) {
+      softwareOrderFormEl.addEventListener("submit", async function (event) {
+        const emailInput = document.getElementById("customerEmail");
+        const replyToInput = document.getElementById("orderReplyTo");
+        if (replyToInput && emailInput) {
+          replyToInput.value = emailInput.value;
+        }
+
+        // যদি ইতিমধ্যেই Firestore-এ সেভ হয়ে থাকে, তবে স্বাভাবিক FormSubmit চলতে দিন
+        if (softwareOrderFormEl.dataset.firestoreSaved === "true") {
+          return;
+        }
+
+        event.preventDefault();
+
+        const orderData = {
+          customerName: (document.getElementById("customerName")?.value || "").trim(),
+          customerPhone: (document.getElementById("customerPhone")?.value || "").trim(),
+          customerEmail: (document.getElementById("customerEmail")?.value || "").trim(),
+          companyName: (document.getElementById("companyName")?.value || "").trim(),
+          businessType: document.getElementById("businessType")?.value || "",
+          softwareType: (document.getElementById("softwareType")?.value || "").trim(),
+          requirements: (document.getElementById("requirements")?.value || "").trim(),
+          budget: (document.getElementById("budget")?.value || "").trim(),
+          deliveryTime: document.getElementById("deliveryTime")?.value || "",
+          additionalInfo: (document.getElementById("additionalInfo")?.value || "").trim(),
+          language: document.documentElement.lang || "en",
+          sourcePage: window.location.href
+        };
+
+        const submitBtn = document.getElementById("submitOrderBtn");
+        const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+
+        try {
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent =
+              document.documentElement.lang === "bn" ? "সংরক্ষণ হচ্ছে..." : "Saving...";
+          }
+
+          await saveToFirestore("software_orders", orderData);
+        } catch (err) {
+          console.error("Firestore save error:", err);
+        } finally {
+          softwareOrderFormEl.dataset.firestoreSaved = "true";
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+          }
+          softwareOrderFormEl.submit();
+        }
+      });
+    }
+  </script>
 
   <!-- =========================
        SOFTWARE ORDER LANGUAGE
