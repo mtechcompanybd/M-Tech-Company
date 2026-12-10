@@ -1,1597 +1,1042 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="M Tech BD — modern software solutions for growing businesses.">
-  <meta name="theme-color" content="#071426">
-
-  <title>M Tech BD | Software Solutions</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css?v=2">
-
-  <style>
-    /* =========================
-       CONTACT
-    ========================== */
-    .contact-info { min-width: 0; width: 100%; }
-    .contact-details { margin-top: 24px; display: flex; flex-direction: column; gap: 16px; }
-    .contact-person, .contact-email, .contact-address { display: flex; flex-direction: column; gap: 3px; }
-    .contact-person strong, .contact-email strong, .contact-address strong { font-size: 14px; font-weight: 700; }
-    .contact-person span, .contact-address span { font-size: 13px; line-height: 1.6; opacity: 0.85; }
-    .contact-person a, .contact-email a { color: inherit; text-decoration: none; font-size: 14px; word-break: break-word; }
-    .contact-person a:hover, .contact-email a:hover { text-decoration: underline; }
-
-    /* =========================
-       FOOTER
-    ========================== */
-    .footer-contact { min-width: 0; }
-    .footer-contact h3 { margin: 0 0 18px; }
-    .footer-person, .footer-email { display: flex; flex-direction: column; gap: 3px; margin-bottom: 16px; }
-    .footer-person strong, .footer-email strong { font-size: 13px; }
-    .footer-person span { font-size: 12px; opacity: 0.75; }
-    .footer-person a, .footer-email a { color: inherit; text-decoration: none; font-size: 13px; word-break: break-word; }
-    .footer-person a:hover, .footer-email a:hover { text-decoration: underline; }
-    .footer-address {
-      margin-top: 25px; padding-top: 20px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      display: flex; flex-direction: column; gap: 6px;
-    }
-    .footer-address strong { font-size: 13px; }
-    .footer-address span { font-size: 13px; line-height: 1.7; opacity: 0.75; }
-
-    /* =========================
-       SOFTWARE ORDER
-    ========================== */
-    .software-order-section { position: relative; overflow: hidden; }
-    .order-language {
-      display: flex; justify-content: center; align-items: center; gap: 10px;
-      margin-top: 24px; margin-bottom: 10px; font-size: 13px; font-weight: 600;
-    }
-    .language-label { opacity: 0.75; }
-    .language-switch {
-      display: inline-flex; padding: 4px; border-radius: 12px;
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10);
-    }
-    .language-btn {
-      border: 0; background: transparent; color: inherit; font-family: inherit;
-      font-size: 12px; font-weight: 700; padding: 8px 14px; border-radius: 8px;
-      cursor: pointer; transition: all 0.2s ease;
-    }
-    .language-btn.active {
-      background: rgba(255,255,255,0.12);
-      box-shadow: 0 4px 15px rgba(0,0,0,0.12);
-    }
-    .order-box {
-      width: 100%; max-width: 1100px; margin: 35px auto 0;
-      display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
-      gap: 45px; padding: 40px; box-sizing: border-box; border-radius: 24px;
-      background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.09);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.16); backdrop-filter: blur(10px);
-    }
-    .order-intro { min-width: 0; padding: 10px 0; }
-    .order-icon {
-      width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
-      border-radius: 16px; background: rgba(255,255,255,0.08); font-size: 28px; margin-bottom: 22px;
-    }
-    .order-intro h3 { margin: 0 0 14px; font-size: 26px; line-height: 1.35; }
-    .order-intro p { margin: 0; font-size: 14px; line-height: 1.9; opacity: 0.78; max-width: 430px; }
-    .order-points { margin-top: 28px; display: flex; flex-direction: column; gap: 15px; }
-    .order-points div {
-      display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.6; opacity: 0.88;
-    }
-    .order-points div > span:first-child {
-      flex: 0 0 24px; width: 24px; height: 24px; display: inline-flex;
-      align-items: center; justify-content: center; border-radius: 50%;
-      background: rgba(255,255,255,0.08); font-size: 12px;
-    }
-    .order-points div > span:last-child {
-      flex: 1; min-width: 0; white-space: normal; word-break: normal; overflow-wrap: break-word;
-    }
-
-    /* FORM */
-    .software-order-form { min-width: 0; display: flex; flex-direction: column; gap: 17px; }
-    .form-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 17px; }
-    .form-group { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-    .form-group label { font-size: 13px; font-weight: 600; }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%; max-width: 100%; box-sizing: border-box; padding: 13px 14px;
-      border: 1px solid rgba(255,255,255,0.10); border-radius: 12px;
-      background: rgba(255,255,255,0.045); color: inherit; font-family: inherit;
-      font-size: 13px; outline: none; transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      border-color: rgba(255,255,255,0.28); background: rgba(255,255,255,0.065);
-    }
-    .form-group textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
-    .form-group select { cursor: pointer; }
-    .form-group select option { color: #111; background: #fff; }
-    .order-submit-btn { width: 100%; margin-top: 5px; border: 0; cursor: pointer; font-family: inherit; justify-content: center; }
-
-    /* =========================
-       STAFF / ADMIN NOTIFICATION & PANEL
-    ========================== */
-    .staff-trigger-link {
-      background: none; border: 0; color: inherit; font-family: inherit;
-      font-size: 12px; opacity: 0.55; cursor: pointer; padding: 0; text-decoration: underline;
-    }
-    .staff-trigger-link:hover { opacity: 1; }
-
-    .staff-float-notif {
-      position: fixed; bottom: 20px; right: 20px; z-index: 9990;
-      display: none; align-items: center; gap: 10px;
-      padding: 12px 16px; border-radius: 999px;
-      background: #1d4ed8; color: #fff; border: 1px solid rgba(255,255,255,0.25);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.45); font-size: 13px; font-weight: 700;
-      cursor: pointer; transition: transform 0.2s ease;
-    }
-    .staff-float-notif:hover { transform: translateY(-2px); }
-    .staff-float-notif .notif-count {
-      background: #ef4444; color: #fff; border-radius: 999px;
-      padding: 2px 8px; font-size: 12px; font-weight: 800;
-    }
-
-    .staff-modal-backdrop {
-      position: fixed; inset: 0; z-index: 9995;
-      background: rgba(3, 10, 20, 0.82); backdrop-filter: blur(6px);
-      display: none; align-items: center; justify-content: center; padding: 16px;
-      overflow-y: auto;
-    }
-    .staff-modal-backdrop.open { display: flex; }
-
-    .staff-login-card {
-      width: 100%; max-width: 420px; background: #0c1d37;
-      border: 1px solid rgba(255,255,255,0.14); border-radius: 20px;
-      padding: 24px; color: #f1f5f9; box-shadow: 0 24px 60px rgba(0,0,0,0.6);
-    }
-    .staff-input-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .staff-input-group label { font-size: 13px; opacity: 0.85; }
-    .staff-input-group input, .staff-panel-wrap input, .staff-panel-wrap select, .staff-panel-wrap textarea {
-      width: 100%; padding: 11px 12px; border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06);
-      color: #fff; font-family: inherit; font-size: 13px; outline: none;
-    }
-    .staff-panel-wrap select option { background: #0f172a; color: #fff; }
-
-    .staff-panel-wrap {
-      width: 100%; max-width: 1120px; max-height: 90vh; overflow-y: auto;
-      background: #071426; border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 20px; padding: 20px; color: #f1f5f9;
-      box-shadow: 0 24px 70px rgba(0,0,0,0.7); margin: auto;
-    }
-    .sp-topbar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; padding: 14px 18px; background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; margin-bottom: 16px;
-    }
-    .sp-role-badge {
-      font-size: 11px; padding: 4px 10px; border-radius: 999px; font-weight: 700;
-      text-transform: uppercase; background: rgba(56, 189, 248, 0.2); color: #38bdf8;
-    }
-    .sp-role-badge.admin { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
-    .sp-btn {
-      border: 0; border-radius: 10px; padding: 9px 13px; font-size: 12px;
-      font-weight: 600; cursor: pointer; font-family: inherit;
-    }
-    .sp-btn-primary { background: #2563eb; color: #fff; }
-    .sp-btn-danger { background: rgba(239,68,68,0.22); color: #fca5a5; }
-    .sp-btn-ghost { background: rgba(255,255,255,0.09); color: #e2e8f0; }
-
-    .sp-alert-banner {
-      display: none; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px;
-      background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.5);
-      color: #fecaca; font-weight: 700; font-size: 13px;
-      justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .sp-stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px; margin-bottom: 16px;
-    }
-    .sp-stat {
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);
-      border-radius: 12px; padding: 14px;
-    }
-    .sp-stat small { opacity: 0.7; font-size: 12px; display: block; }
-    .sp-stat strong { font-size: 22px; margin-top: 4px; display: block; }
-    .sp-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .sp-tab {
-      padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.04); color: #cbd5e1; cursor: pointer;
-      font-weight: 600; font-size: 13px; font-family: inherit;
-    }
-    .sp-tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
-    .sp-card {
-      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 14px; padding: 15px; margin-bottom: 12px;
-    }
-    .sp-card.unseen {
-      border-color: rgba(250, 204, 21, 0.6); background: rgba(250, 204, 21, 0.06);
-    }
-    .sp-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 8px; align-items: center; }
-    .sp-badge-new {
-      background: #ef4444; color: #fff; font-size: 10px; font-weight: 800;
-      padding: 2px 7px; border-radius: 6px; margin-left: 6px;
-    }
-    .sp-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; font-size: 13px; opacity: 0.9; margin-bottom: 8px; }
-    .sp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
-    .sp-hidden { display: none !important; }
-
-    /* =========================
-       MOBILE ORDER FIX
-    ========================== */
-    @media (max-width: 900px) {
-      .order-box { grid-template-columns: 1fr; gap: 30px; padding: 30px; }
-      .order-intro p { max-width: none; }
-    }
-
-    @media (max-width: 768px) {
-      .contact-details { gap: 18px; }
-      .contact-person strong, .contact-email strong, .contact-address strong { font-size: 13px; }
-      .contact-person span, .contact-address span, .contact-person a, .contact-email a { font-size: 13px; }
-      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-      .footer-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .footer-contact { width: 100%; }
-      .footer-address { margin-top: 10px; }
-      .footer-address span { line-height: 1.8; }
-      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
-      .cta-box { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
-      .cta-box .btn { width: 100%; max-width: 260px; text-align: center; }
-      .form-row { grid-template-columns: 1fr; }
-      .order-box { padding: 25px; }
-      .order-intro h3 { font-size: 24px; }
-    }
-
-    @media (max-width: 480px) {
-      .footer-links { grid-template-columns: 1fr 1fr; }
-      .footer-address span { max-width: 100%; }
-      .contact-details { gap: 16px; }
-      .contact-address span { line-height: 1.8; }
-      .order-language { flex-direction: column; gap: 7px; }
-      .order-box { padding: 20px; border-radius: 18px; }
-      .order-intro h3 { font-size: 22px; }
-      .order-icon { width: 52px; height: 52px; font-size: 25px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>টাটকা বাজার | Tatka Bazar - A Brand of M-Tech</title>
+<link rel="stylesheet" href="style.css?v=10">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
-
-  <div class="page-glow page-glow-one"></div>
-  <div class="page-glow page-glow-two"></div>
-
-  <!-- HEADER -->
-  <header class="site-header" id="top">
-    <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="M Tech BD home">
-        <img src="mtech-logo.jpg" alt="M Tech BD logo">
-        <span>M Tech BD</span>
-      </a>
-
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="nav-menu" aria-label="Main navigation">
-        <a class="active" href="#home">Home</a>
-        <a href="#about">About M Tech</a>
-        <a href="#solutions">Solutions</a>
-        <a href="#services">Services</a>
-        <a href="#work">Our Portfolio </a>
-        <a href="#software-order">Software Order</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- HOME -->
-    <section class="hero section" id="home">
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <div class="eyebrow">
-            <span class="pulse-dot"></span>
-            Smart technology for modern life & business
-          </div>
-
-          <h1>
-            Build smarter.<br>
-            <span>Grow better.</span>
-          </h1>
-
-          <p class="hero-text">
-            M Tech BD creates simple, practical and modern Software & App
-            for business, professionals, personal life and everyday needs.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#solutions">
-              Explore Solutions
-              <span>→</span>
-            </a>
-
-            <a class="btn btn-ghost" href="#software-order">
-              Order Software
-              <span>→</span>
-            </a>
-          </div>
-
-          <div class="hero-trust">
-            <div><strong>Business</strong><span>Smart solutions</span></div>
-            <div><strong>Professional</strong><span>Work & finance</span></div>
-            <div><strong>Personal</strong><span>Your way</span></div>
-            <div><strong>Everyday</strong><span>Useful technology</span></div>
-          </div>
-        </div>
-
-        <div class="hero-visual reveal">
-          <div class="visual-orbit"></div>
-          <div class="visual-card visual-card-back"></div>
-
-          <div class="visual-card main-visual">
-            <div class="visual-top">
-              <span class="mini-brand">M</span>
-              <div>
-                <strong>M Tech</strong>
-                <small>Software & App</small>
-              </div>
-            </div>
-
-            <div class="visual-message">
-              <strong>
-                Software made<br>
-                for your needs.
-              </strong>
-              <span>Simple • Modern • Useful</span>
-            </div>
-
-            <div class="visual-bottom">
-              <span>Business</span>
-              <span>Professional</span>
-              <span>Personal</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT M TECH -->
-    <section class="section intro-section about-mtech-section" id="about">
-      <div class="container">
-        <div class="section-heading centered reveal">
-          <span class="section-kicker">ABOUT M TECH</span>
-          <h2>
-            প্রযুক্তি হোক সহজ,
-            <span>কাজ হোক আরও সুন্দর।</span>
-          </h2>
-          <p class="about-lead">
-            M Tech BD প্রয়োজনভিত্তিক Software &amp; App তৈরি করে
-            মানুষের ব্যবসা, কর্মজীবন ও দৈনন্দিন কাজকে আরও সহজ, আধুনিক
-            এবং সংগঠিত করার লক্ষ্য নিয়ে কাজ করছে।
-          </p>
-        </div>
-
-        <div class="about-intro-box reveal">
-          <p>
-            আমাদের লক্ষ্য শুধু Software তৈরি করা নয়; বরং মানুষের বাস্তব প্রয়োজন
-            বুঝে সহজে ব্যবহারযোগ্য এবং ভবিষ্যতে উন্নত করা যায়—এমন Digital Solution তৈরি করা।
-          </p>
-        </div>
-
-        <div class="about-focus-grid">
-          <article class="about-focus-card reveal">
-            <div class="about-focus-number">01</div>
-            <div class="about-focus-icon">▦</div>
-            <span class="about-focus-tag">BUSINESS SOLUTIONS</span>
-            <h3>ব্যবসার আধুনিকায়ন</h3>
-            <p>ব্যবসা পরিচালনার জন্য সহজ, আধুনিক এবং প্রয়োজনভিত্তিক Software Solution তৈরি করা।</p>
-            <div class="about-detail">
-              <p>
-                Management, Stock, Sales, Invoice, Accounts, Purchase,
-                Delivery Challan এবং Reporting-এর মতো বিভিন্ন Business Solution
-                তৈরির লক্ষ্য রয়েছে।
-              </p>
-            </div>
-            <button class="about-more-btn" type="button" aria-expanded="false">
-              বিস্তারিত দেখুন <span>+</span>
-            </button>
-          </article>
-
-          <article class="about-focus-card reveal">
-            <div class="about-focus-number">02</div>
-            <div class="about-focus-icon">⌘</div>
-            <span class="about-focus-tag">CUSTOM &amp; PROFESSIONAL</span>
-            <h3>Professional &amp; Custom Solutions</h3>
-            <p>কোম্পানি, প্রতিষ্ঠান ও পেশাজীবীদের কাজের ধরন অনুযায়ী প্রয়োজনভিত্তিক Software তৈরি করা।</p>
-            <div class="about-detail">
-              <p>
-                সবার কাজের ধরন এক নয়। তাই প্রয়োজন অনুযায়ী Design, Function
-                এবং Management System তৈরি করে কাজকে আরও সহজ ও সংগঠিত করার
-                সুযোগ তৈরি করা হবে।
-              </p>
-            </div>
-            <button class="about-more-btn" type="button" aria-expanded="false">
-              বিস্তারিত দেখুন <span>+</span>
-            </button>
-          </article>
-
-          <article class="about-focus-card reveal">
-            <div class="about-focus-number">03</div>
-            <div class="about-focus-icon">◈</div>
-            <span class="about-focus-tag">PERSONAL &amp; EVERYDAY</span>
-            <h3>Personal, Education &amp; Everyday Apps</h3>
-            <p>ব্যক্তিগত, শিক্ষা ও দৈনন্দিন প্রয়োজনের জন্যও সহজ ও ব্যবহারবান্ধব App তৈরি করা।</p>
-            <div class="about-detail">
-              <p>
-                Personal Software-এর পাশাপাশি ভবিষ্যতে Kids Learning,
-                Cooking &amp; Recipe এবং দৈনন্দিন জীবনের প্রয়োজনীয়
-                বিভিন্ন App তৈরি করার পরিকল্পনা রয়েছে।
-              </p>
-            </div>
-            <button class="about-more-btn" type="button" aria-expanded="false">
-              বিস্তারিত দেখুন <span>+</span>
-            </button>
-          </article>
-        </div>
-
-        <div class="about-vision-grid">
-          <div class="about-vision-card reveal">
-            <span class="section-kicker">OUR APPROACH</span>
-            <h3>আপনার প্রয়োজন, আপনার Software</h3>
-            <p>
-              প্রয়োজন বুঝে সহজ, ব্যবহারবান্ধব এবং ভবিষ্যতে উন্নত করা যায়—
-              এমন Software &amp; App Solution তৈরি করাই M Tech-এর লক্ষ্য।
-            </p>
-          </div>
-
-          <div class="about-vision-card about-fee-card reveal">
-            <span class="section-kicker">OUR VISION</span>
-            <h3>Simple Technology. Useful Solutions.</h3>
-            <p>
-              প্রযুক্তিকে আরও সহজলভ্য করে মানুষের ব্যবসা, কর্মজীবন,
-              শিক্ষা ও দৈনন্দিন জীবনকে আরও সুন্দর ও সংগঠিত করে তোলা।
-            </p>
-          </div>
-        </div>
-
-        <div class="about-vision-statement reveal">
-          <span>THE M TECH VISION</span>
-          <strong>
-            প্রয়োজন অনুযায়ী Software &amp; App —
-            সহজ প্রযুক্তিতে আরও সুন্দর জীবন ও কাজ।
-          </strong>
-        </div>
-      </div>
-    </section>
-
-    <!-- SOLUTIONS -->
-    <section class="section solutions-section" id="solutions">
-      <div class="container">
-        <div class="section-heading centered reveal">
-          <span class="section-kicker">SOFTWARE SOLUTIONS</span>
-          <h2>Tools built for <span>real work.</span></h2>
-          <p>
-            ব্যবসা, পেশা, ব্যক্তিগত ও শিক্ষার প্রয়োজন অনুযায়ী
-            সহজ ও ব্যবহারবান্ধব Software &amp; App Solution।
-          </p>
-        </div>
-
-        <div class="solution-grid">
-          <article class="solution-card reveal">
-            <div class="card-icon">▦</div>
-            <span class="card-tag">BUSINESS SOLUTIONS</span>
-            <h3>Business Solutions</h3>
-            <p>Management, Stock, Sales, Invoice, Accounts ও Reporting-এর জন্য প্রয়োজনভিত্তিক Software।</p>
-          </article>
-
-          <article class="solution-card reveal">
-            <div class="card-icon">⌘</div>
-            <span class="card-tag">PROFESSIONAL &amp; CUSTOM</span>
-            <h3>Professional &amp; Custom Solutions</h3>
-            <p>কোম্পানি, প্রতিষ্ঠান ও পেশাজীবীদের কাজের ধরন অনুযায়ী Custom Software Solution।</p>
-          </article>
-
-          <article class="solution-card reveal">
-            <div class="card-icon">◈</div>
-            <span class="card-tag">PERSONAL &amp; EVERYDAY</span>
-            <h3>Personal &amp; Everyday Solutions</h3>
-            <p>ব্যক্তিগত ও দৈনন্দিন প্রয়োজনের কাজকে আরও সহজ করার জন্য Software &amp; App।</p>
-          </article>
-
-          <article class="solution-card reveal">
-            <div class="card-icon">◇</div>
-            <span class="card-tag">EDUCATION SOLUTIONS</span>
-            <h3>Education Solutions</h3>
-            <p>Learning, Practice ও শিক্ষামূলক প্রয়োজনের জন্য সহজ ও ব্যবহারবান্ধব App &amp; Software।</p>
-          </article>
-        </div>
-
-        <!-- COMING SOON -->
-        <div class="home-coming reveal" id="coming-soon">
-          <span class="section-kicker">COMING SOON</span>
-          <h2>আরও Software &amp; App — <span>Coming Soon 🚀</span></h2>
-          <p>মানুষের প্রয়োজনকে সামনে রেখে M Tech নিয়মিত নতুন Software &amp; App তৈরি করার পরিকল্পনা করছে।</p>
-
-          <div class="solution-grid">
-            <article class="solution-card reveal">
-              <div class="card-icon">🛒</div>
-              <span class="card-tag">UPCOMING APP</span>
-              <h3>BAZAR App</h3>
-              <p>আপনার এলাকার টাটকা বাজার, আপনার এলাকার মানুষের মাধ্যমে।</p>
-            </article>
-
-            <article class="solution-card reveal">
-              <div class="card-icon">🍳</div>
-              <span class="card-tag">LIFESTYLE APP</span>
-              <h3>Cooking &amp; Recipe App</h3>
-              <p>বিভিন্ন রান্নার Recipe, প্রয়োজনীয় উপকরণ ও সহজ রান্নার নির্দেশনা।</p>
-            </article>
-
-            <article class="solution-card reveal">
-              <div class="card-icon">📚</div>
-              <span class="card-tag">EDUCATION APP</span>
-              <h3>Kids Learning App</h3>
-              <p>শিশুদের জন্য সহজ, আনন্দদায়ক ও শিক্ষামূলক Learning App।</p>
-            </article>
-
-            <article class="solution-card reveal">
-              <div class="card-icon">🎯</div>
-              <span class="card-tag">JOB PREPARATION</span>
-              <h3>Job Preparation App</h3>
-              <p>বাংলা, ইংরেজি, গণিত ও সাধারণ জ্ঞানসহ Practice ও প্রয়োজনীয় Study Materials।</p>
-            </article>
-          </div>
-        </div>
-
-        <div class="about-vision-statement reveal">
-          <span>THE M TECH FUTURE</span>
-          <strong>More useful Software &amp; Apps are on the way. 🚀</strong>
-        </div>
-      </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="section services-section" id="services">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="section-kicker">আমাদের সেবা</span>
-          <h2>আপনার প্রয়োজনের জন্য <span>প্রযুক্তির সমাধান।</span></h2>
-        </div>
-
-        <div class="service-grid">
-          <article class="service-item reveal">
-            <span>01</span>
-            <div>
-              <h3>Software Development</h3>
-              <p>আপনার প্রয়োজন অনুযায়ী Software তৈরি ও উন্নয়ন।</p>
-            </div>
-          </article>
-
-          <article class="service-item reveal">
-            <span>02</span>
-            <div>
-              <h3>Business Management Systems</h3>
-              <p>ব্যবসার Stock, Sales, Invoice, Accounts, Reporting ইত্যাদি পরিচালনার জন্য Management System।</p>
-            </div>
-          </article>
-
-          <article class="service-item reveal">
-            <span>03</span>
-            <div>
-              <h3>Responsive Web Design</h3>
-              <p>Mobile, Tablet ও Computer—সব ডিভাইসে সুন্দরভাবে কাজ করে এমন Website ও Web Application।</p>
-            </div>
-          </article>
-
-          <article class="service-item reveal">
-            <span>04</span>
-            <div>
-              <h3>Software Planning</h3>
-              <p>Software বা App তৈরির আগে প্রয়োজন, Feature ও কাজের ধরন অনুযায়ী পরিকল্পনা ও Product Roadmap তৈরি।</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="service-support reveal">
-          <span class="section-kicker">TECHNICAL SUPPORT</span>
-          <h3>আপনার Software, আমাদের Support.</h3>
-          <p>
-            আমাদের তৈরি Software বা App ব্যবহারের সময় কোনো
-            Technical সমস্যা হলে, আমাদের Technical Support Team
-            সর্বোচ্চ <strong>৪৮ ঘণ্টার মধ্যে</strong> সমস্যাটি
-            সমাধানের জন্য প্রয়োজনীয় পদক্ষেপ নেবে।
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- OUR PORTFOLIO -->
-    <section class="section work-section" id="work">
-      <div class="container work-box reveal">
-        <div>
-          <span class="section-kicker">OUR PORTFOLIO</span>
-          <h2>MTC Enterprise System</h2>
-          <p>
-            A practical business management system developed by M Tech,
-            designed to make everyday business operations simple, organized
-            and efficient.
-          </p>
-
-          <div class="work-pills">
-            <span>Dashboard</span>
-            <span>Products & Stock</span>
-            <span>Sales Invoice</span>
-            <span>Sales History</span>
-            <span>Due / Collection</span>
-            <span>Sales Reports</span>
-            <span>Accounts</span>
-          </div>
-
-          <a class="btn btn-primary" href="public-demo.html" target="_blank" rel="noopener">
-            Public Demo
-            <span>→</span>
-          </a>
-          <div style="margin-top:12px;">
-            <a class="btn btn-primary" href="index.html#coming-soon">
-              🚀 Coming Soon
-            </a>
-          </div>
-        </div>
-
-        <div class="work-art">
-          <div class="art-window">
-            <div class="art-bar">
-              <i></i><i></i><i></i>
-            </div>
-            <div class="art-lines">
-              <b></b><b></b><b></b><b></b><b></b>
-            </div>
-            <div class="art-chart">
-              <span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-          </div>
-          <div class="art-glow"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SOFTWARE ORDER -->
-    <section class="section software-order-section" id="software-order">
-      <div class="container">
-        <div class="section-heading centered reveal">
-          <span class="section-kicker" id="orderKicker">SOFTWARE ORDER</span>
-          <h2 id="orderTitle">Need custom <span>software?</span></h2>
-          <p id="orderSubtitle">Tell us about your requirements and our team will get in touch with you.</p>
-        </div>
-
-        <div class="order-language">
-          <span class="language-label" id="languageLabel">Language:</span>
-          <div class="language-switch">
-            <button type="button" class="language-btn active" id="englishBtn">English</button>
-            <button type="button" class="language-btn" id="banglaBtn">বাংলা</button>
-          </div>
-        </div>
-
-        <div class="order-box reveal">
-          <div class="order-intro">
-            <div class="order-icon">💻</div>
-            <h3 id="introTitle">Order Software from M Tech</h3>
-            <p id="introText">
-              Tell us about your business and software requirements.
-              Our team will review your request and contact you.
-            </p>
-            <div class="order-points">
-              <div><span>✓</span><span id="pointOne">Custom software solutions</span></div>
-              <div><span>✓</span><span id="pointTwo">Business management systems</span></div>
-              <div><span>✓</span><span id="pointThree">Responsive web applications</span></div>
-            </div>
-          </div>
-
-          <form class="software-order-form" id="softwareOrderForm">
-            <input type="hidden" name="_subject" value="New Software Order - M Tech BD">
-            <input type="hidden" name="_replyto" id="orderReplyTo">
-            <input type="hidden" name="_captcha" value="false">
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="customerName" id="nameLabel">Your Name *</label>
-                <input type="text" id="customerName" name="customerName" placeholder="Enter your full name" required>
-              </div>
-
-              <div class="form-group">
-                <label for="customerPhone" id="phoneLabel">Phone Number *</label>
-                <input type="tel" id="customerPhone" name="customerPhone" placeholder="01XXXXXXXXX" required>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="customerEmail" id="emailLabel">Email</label>
-                <input type="email" id="customerEmail" name="customerEmail" placeholder="Enter your email">
-              </div>
-
-              <div class="form-group">
-                <label for="companyName" id="companyLabel">Company / Business Name *</label>
-                <input type="text" id="companyName" name="companyName" placeholder="Enter your company name" required>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="businessType" id="businessTypeLabel">Business Type *</label>
-              <select id="businessType" name="businessType" required>
-                <option value="" id="businessTypeDefault">Select business type</option>
-                <option value="Tiles & Sanitary Fittings" id="businessTiles">Tiles & Sanitary Fittings</option>
-                <option value="Retail" id="businessRetail">Retail Business</option>
-                <option value="Wholesale" id="businessWholesale">Wholesale Business</option>
-                <option value="Manufacturing" id="businessManufacturing">Manufacturing</option>
-                <option value="Service" id="businessService">Service Business</option>
-                <option value="Restaurant" id="businessRestaurant">Restaurant / Food Business</option>
-                <option value="Grocery" id="businessGrocery">Grocery Shop / মুদি দোকান</option>
-                <option value="Rice, Dal & Feed" id="businessRiceDalFeed">Rice, Dal & Feed Business</option>
-                <option value="Garments" id="businessGarments">Garments Business</option>
-                <option value="Any Enterprise / Business" id="businessEnterprise">Any Enterprise / Business</option>
-                <option value="Delivery App" id="businessDeliveryApp">Delivery App</option>
-                <option value="Kitchen App" id="businessKitchenApp">Kitchen App</option>
-                <option value="Personal App" id="businessPersonalApp">Personal App</option>
-                <option value="Government / Private Job Holder" id="businessJobHolder">Government / Private Job Holder</option>
-                <option value="Fish Farm / Gher" id="businessFishFarm">মৎস ঘের ব্যবসায়ীদের হিসাবের App</option>
-                <option value="Other" id="businessOther">Other</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="softwareType" id="softwareTypeLabel">What type of software do you need? *</label>
-              <input type="text" id="softwareType" name="softwareType" placeholder="e.g. POS, Inventory, Business Management" required>
-            </div>
-
-            <div class="form-group">
-              <label for="requirements" id="requirementsLabel">Required Features *</label>
-              <textarea id="requirements" name="requirements" rows="5" placeholder="Tell us what features you need..." required></textarea>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="budget" id="budgetLabel">Estimated Budget</label>
-                <input type="text" id="budget" name="budget" placeholder="e.g. ৳50,000">
-              </div>
-
-              <div class="form-group">
-                <label for="deliveryTime" id="deliveryLabel">When do you need it?</label>
-                <select id="deliveryTime" name="deliveryTime">
-                  <option value="" id="deliveryDefault">Select time</option>
-                  <option value="15 Days" id="delivery15">15 Days</option>
-                  <option value="30 Days" id="delivery30">30 Days</option>
-                  <option value="45 Days" id="delivery45">45 Days</option>
-                  <option value="60 Days" id="delivery60">60 Days</option>
-                  <option value="Flexible" id="deliveryFlexible">Flexible</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="additionalInfo" id="additionalLabel">Additional Information</label>
-              <textarea id="additionalInfo" name="additionalInfo" rows="4" placeholder="Anything else you would like to tell us?"></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary order-submit-btn" id="submitOrderBtn">
-              Submit Software Order
-              <span>→</span>
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- WHY M TECH -->
-    <section class="section why-section">
-      <div class="container">
-        <div class="section-heading centered reveal">
-          <span class="section-kicker">WHY M TECH</span>
-          <h2>Designed with the <span>future</span> in mind.</h2>
-        </div>
-
-        <div class="why-grid">
-          <div class="why-card reveal">
-            <strong>01</strong>
-            <h3>Simple by design</h3>
-            <p>Clear screens and sensible workflows make software easier to use.</p>
-          </div>
-
-          <div class="why-card reveal">
-            <strong>02</strong>
-            <h3>Responsive everywhere</h3>
-            <p>A consistent experience across mobile, tablet and desktop.</p>
-          </div>
-
-          <div class="why-card reveal">
-            <strong>03</strong>
-            <h3>Ready to evolve</h3>
-            <p>Our systems are planned so new features can be added over time.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section cta-section" id="contact">
-      <div class="container cta-box reveal">
-        <div class="contact-info">
-          <span class="section-kicker">CONTACT M TECH</span>
-          <h2>Have an idea?<br><span>Let's make it real.</span></h2>
-
-          <div class="contact-details">
-            <div class="contact-person">
-              <strong>MD JENARUL ISLAM</strong>
-              <span>Founder & Developer</span>
-              <a href="tel:+8801911786336">+8801911786336</a>
-            </div>
-
-            <div class="contact-person">
-              <strong>Sk Mahmud Parvez</strong>
-              <span>Manager</span>
-              <a href="tel:+8801912709914">+8801912709914</a>
-            </div>
-
-            <div class="contact-email">
-              <strong>Email</strong>
-              <a href="mailto:mtechcompanybd@gmail.com">mtechcompanybd@gmail.com</a>
-            </div>
-
-            <div class="contact-address">
-              <strong>Present Address</strong>
-              <span>
-                Under Ground of Govt. Mohila Odhidoptor,<br>
-                Bus Tarminal, Jessore Road,<br>
-                Satkhira
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <a class="btn btn-light" href="#software-order">
-          Order Software
-          <span>→</span>
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <img src="mtech-logo.jpg" alt="M Tech BD">
-        <p>Smart software solutions for modern business.</p>
-      </div>
-
-      <div class="footer-links">
-        <a href="#home">Home</a>
-        <a href="#about">About M Tech</a>
-        <a href="#solutions">Solutions</a>
-        <a href="#services">Services</a>
-        <a href="#work">Our Portfolio</a>
-        <a href="#software-order">Software Order</a>
-        <a href="#contact">Contact</a>
-      </div>
-
-      <div class="footer-contact">
-        <h3>Contact</h3>
-        <div class="footer-person">
-          <strong>MD JENARUL ISLAM</strong>
-          <span>Founder & Developer</span>
-          <a href="tel:+8801911786336">+8801911786336</a>
-        </div>
-        <div class="footer-person">
-          <strong>Sk Mahmud Parvez</strong>
-          <span>Manager</span>
-          <a href="tel:+8801912709914">+8801912709914</a>
-        </div>
-        <div class="footer-email">
-          <strong>Email</strong>
-          <a href="mailto:mtechcompanybd@gmail.com">mtechcompanybd@gmail.com</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="container footer-address">
-      <strong>Present Address</strong>
-      <span>
-        Under Ground of Govt. Mohila Odhidoptor,<br>
-        Bus Tarminal, Jessore Road, Satkhira
-      </span>
-    </div>
-
-    <div class="container footer-bottom">
-      <span>
-        © <span id="year"></span> M Tech BD. All rights reserved.
-      </span>
-
-      <div style="display:flex; gap:14px; align-items:center;">
-        <button type="button" class="staff-trigger-link" id="openStaffPortalBtn">Staff / Admin</button>
-        <a href="#top">Back to top ↑</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- FLOATING NOTIFICATION FOR LOGGED-IN ADMIN / STAFF ONLY -->
-  <button type="button" class="staff-float-notif" id="staffFloatNotif" title="নতুন অর্ডার দেখতে ক্লিক করুন">
-    <span>🔔 নতুন অর্ডার</span>
-    <span class="notif-count" id="staffNotifCount">0</span>
-  </button>
-
-  <!-- MODAL FOR LOGIN & DASHBOARD (ONLY OPENED BY ADMIN / STAFF) -->
-  <div class="staff-modal-backdrop" id="staffModalBackdrop" aria-hidden="true">
-    <!-- LOGIN CARD -->
-    <div class="staff-login-card" id="staffLoginCard">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0; font-size:18px;">M Tech BD — Staff & Admin Login</h3>
-        <button type="button" class="sp-btn sp-btn-ghost" id="closeStaffModalBtn">✕</button>
-      </div>
-      <p style="font-size:13px; opacity:0.75; margin-top:0;">অর্ডার ও সংরক্ষিত তথ্য দেখতে লগইন করুন।</p>
-      <form id="staffLoginForm">
-        <div class="staff-input-group">
-          <label>Email</label>
-          <input type="email" id="staffLoginEmail" required placeholder="admin@mtech.com">
-        </div>
-        <div class="staff-input-group">
-          <label>Password</label>
-          <input type="password" id="staffLoginPassword" required placeholder="••••••••">
-        </div>
-        <button type="submit" class="sp-btn sp-btn-primary" style="width:100%; padding:11px;">Login</button>
-        <p id="staffLoginError" style="color:#fca5a5; font-size:13px; margin-top:10px; margin-bottom:0;"></p>
-      </form>
-    </div>
-
-    <!-- DASHBOARD PANEL -->
-    <div class="staff-panel-wrap sp-hidden" id="staffDashboardPanel">
-      <div class="sp-topbar">
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <strong style="font-size:17px;">M Tech BD Panel</strong>
-          <span id="spUserRoleBadge" class="sp-role-badge">STAFF</span>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span id="spUserEmailDisplay" style="font-size:12px; opacity:0.8;"></span>
-          <button type="button" class="sp-btn sp-btn-ghost" id="minimizeDashboardBtn">সাইটে ফিরুন</button>
-          <button type="button" class="sp-btn sp-btn-danger" id="spLogoutBtn">Logout</button>
-        </div>
-      </div>
-
-      <div id="spNewOrderBanner" class="sp-alert-banner">
-        <span id="spNewOrderBannerText">🔔 নতুন সফটওয়্যার অর্ডার এসেছে!</span>
-        <button type="button" class="sp-btn sp-btn-primary" id="spMarkAllSeenBtn">সব দেখা হয়েছে মার্ক করুন</button>
-      </div>
-
-      <div class="sp-stats">
-        <div class="sp-stat">
-          <small>নতুন / অদেখা অর্ডার (New)</small>
-          <strong id="spStatNewOrders" style="color:#fbbf24;">0</strong>
-        </div>
-        <div class="sp-stat">
-          <small>মোট সফটওয়্যার অর্ডার</small>
-          <strong id="spStatTotalOrders">0</strong>
-        </div>
-        <div class="sp-stat">
-          <small>সংরক্ষিত সাধারণ তথ্য</small>
-          <strong id="spStatTotalRecords">0</strong>
-        </div>
-      </div>
-
-      <div class="sp-tabs">
-        <button type="button" class="sp-tab active" data-sp-tab="spOrdersTab">💻 Software Orders</button>
-        <button type="button" class="sp-tab" data-sp-tab="spRecordsTab">🗂️ যেকোনো তথ্য / Records</button>
-      </div>
-
-      <div id="spOrdersTab">
-        <div id="spOrdersList">লোড হচ্ছে...</div>
-      </div>
-
-      <div id="spRecordsTab" class="sp-hidden">
-        <div class="sp-card">
-          <h4 style="margin-top:0; margin-bottom:10px;">নতুন তথ্য সংরক্ষণ করুন</h4>
-          <form id="spGeneralRecordForm" style="display:grid; gap:10px;">
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
-              <input type="text" id="spRecTitle" placeholder="তথ্যের শিরোনাম (যেমন: ক্লায়েন্ট কল নোট)" required>
-              <select id="spRecCategory">
-                <option value="Inquiry">সাধারণ Inquiry</option>
-                <option value="Client Note">Client Note</option>
-                <option value="Project Update">Project Update</option>
-                <option value="Other">অন্যান্য তথ্য</option>
-              </select>
-              <input type="text" id="spRecPhone" placeholder="ফোন নম্বর (ঐচ্ছিক)">
-            </div>
-            <textarea id="spRecDetails" rows="3" placeholder="বিস্তারিত তথ্য লিখুন..." required></textarea>
-            <button type="submit" class="sp-btn sp-btn-primary" style="max-width:200px;">তথ্য সংরক্ষণ করুন</button>
-          </form>
-        </div>
-        <div id="spRecordsList"></div>
-      </div>
-    </div>
-  </div>
-
-  <script src="script.js?v=2"></script>
-  <script>
-    document.querySelectorAll('.about-more-btn').forEach(function(button) {
-      button.addEventListener('click', function() {
-        const card = button.closest('.about-focus-card');
-        if (!card) return;
-        const isOpen = card.classList.toggle('is-open');
-        button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        button.childNodes[0].textContent = isOpen ? 'সংক্ষেপে দেখুন ' : 'বিস্তারিত দেখুন ';
-      });
-    });
-  </script>
-
-  <!-- FIREBASE + FIRESTORE + AUTH + UNIFIED ORDER & DASHBOARD SYSTEM -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-    import {
-      getAuth,
-      signInWithEmailAndPassword,
-      onAuthStateChanged,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      getDoc,
-      addDoc,
-      updateDoc,
-      deleteDoc,
-      onSnapshot,
-      query,
-      orderBy,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBrotqtFcVG8eiu_qCFjhdyvo_VxGBgQJc",
-      authDomain: "m-tech-company-43756.firebaseapp.com",
-      projectId: "m-tech-company-43756",
-      storageBucket: "m-tech-company-43756.firebasestorage.app",
-      messagingSenderId: "180135949126",
-      appId: "1:180135949126:web:b9f46acc0c0765ccda2b47",
-      measurementId: "G-C0WFW6Z3HV"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    // Public order save helper
-    async function saveToFirestore(collectionName, dataObj) {
-      const docRef = await addDoc(collection(db, collectionName), {
-        ...dataObj,
-        status: dataObj.status || "new",
-        isSeen: false,
-        createdAt: serverTimestamp()
-      });
-      return docRef.id;
-    }
-
-    window.mTechFirebase = { app, analytics, auth, db, saveToFirestore };
-
-    // Handle public software order form submission
-    const softwareOrderFormEl = document.getElementById("softwareOrderForm");
-    if (softwareOrderFormEl) {
-      softwareOrderFormEl.removeAttribute("action");
-      softwareOrderFormEl.removeAttribute("method");
-
-      let statusBox = document.getElementById("orderSubmitStatus");
-      if (!statusBox) {
-        statusBox = document.createElement("div");
-        statusBox.id = "orderSubmitStatus";
-        statusBox.style.cssText =
-          "display:none; margin-top:14px; padding:14px 16px; border-radius:12px; font-size:14px; font-weight:600; line-height:1.6;";
-        softwareOrderFormEl.appendChild(statusBox);
-      }
-
-      softwareOrderFormEl.addEventListener("submit", async function (event) {
-        event.preventDefault();
-        const isBn = document.documentElement.lang === "bn";
-        const submitBtn = document.getElementById("submitOrderBtn");
-        const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
-
-        const orderData = {
-          customerName: (document.getElementById("customerName")?.value || "").trim(),
-          customerPhone: (document.getElementById("customerPhone")?.value || "").trim(),
-          customerEmail: (document.getElementById("customerEmail")?.value || "").trim(),
-          companyName: (document.getElementById("companyName")?.value || "").trim(),
-          businessType: document.getElementById("businessType")?.value || "",
-          softwareType: (document.getElementById("softwareType")?.value || "").trim(),
-          requirements: (document.getElementById("requirements")?.value || "").trim(),
-          budget: (document.getElementById("budget")?.value || "").trim(),
-          deliveryTime: document.getElementById("deliveryTime")?.value || "",
-          additionalInfo: (document.getElementById("additionalInfo")?.value || "").trim(),
-          language: document.documentElement.lang || "en",
-          status: "new",
-          isSeen: false,
-          sourcePage: window.location.href
-        };
-
-        try {
-          if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = isBn ? "অর্ডার সংরক্ষণ হচ্ছে..." : "Submitting Order...";
-          }
-          await saveToFirestore("software_orders", orderData);
-
-          statusBox.style.display = "block";
-          statusBox.style.background = "rgba(16, 185, 129, 0.16)";
-          statusBox.style.border = "1px solid rgba(16, 185, 129, 0.45)";
-          statusBox.style.color = "#6ee7b7";
-          statusBox.textContent = isBn
-            ? "ধন্যবাদ! আপনার সফটওয়্যার অর্ডার সফলভাবে সংরক্ষিত হয়েছে। আমাদের টিম শীঘ্রই যোগাযোগ করবে।"
-            : "Thank you! Your software order has been saved successfully. Our team will contact you soon.";
-
-          softwareOrderFormEl.reset();
-        } catch (err) {
-          console.error("Firestore save error:", err);
-          statusBox.style.display = "block";
-          statusBox.style.background = "rgba(239, 68, 68, 0.16)";
-          statusBox.style.border = "1px solid rgba(239, 68, 68, 0.45)";
-          statusBox.style.color = "#fca5a5";
-          statusBox.textContent = isBn
-            ? "দুঃখিত! অর্ডার সেভ করতে সমস্যা হয়েছে। ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।"
-            : "Sorry! Failed to save your order. Please check your connection and try again.";
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalBtnHtml;
-          }
-        }
-      });
-    }
-
-    // Staff / Admin Modal & Notification Logic
-    const modalBackdrop = document.getElementById("staffModalBackdrop");
-    const loginCard = document.getElementById("staffLoginCard");
-    const dashboardPanel = document.getElementById("staffDashboardPanel");
-    const floatNotif = document.getElementById("staffFloatNotif");
-    const notifCountEl = document.getElementById("staffNotifCount");
-    const staffLoginForm = document.getElementById("staffLoginForm");
-    const staffLoginError = document.getElementById("staffLoginError");
-
-    let currentUser = null;
-    let currentUserRole = "staff";
-    let allOrders = [];
-    let unsubOrders = null;
-    let unsubRecords = null;
-
-    document.getElementById("openStaffPortalBtn").addEventListener("click", () => {
-      modalBackdrop.classList.add("open");
-      modalBackdrop.setAttribute("aria-hidden", "false");
-      if (currentUser) {
-        loginCard.classList.add("sp-hidden");
-        dashboardPanel.classList.remove("sp-hidden");
-      } else {
-        loginCard.classList.remove("sp-hidden");
-        dashboardPanel.classList.add("sp-hidden");
-      }
-    });
-
-    document.getElementById("closeStaffModalBtn").addEventListener("click", () => {
-      modalBackdrop.classList.remove("open");
-      modalBackdrop.setAttribute("aria-hidden", "true");
-    });
-
-    document.getElementById("minimizeDashboardBtn").addEventListener("click", () => {
-      modalBackdrop.classList.remove("open");
-      modalBackdrop.setAttribute("aria-hidden", "true");
-    });
-
-    floatNotif.addEventListener("click", () => {
-      if (!currentUser) return;
-      modalBackdrop.classList.add("open");
-      modalBackdrop.setAttribute("aria-hidden", "false");
-      loginCard.classList.add("sp-hidden");
-      dashboardPanel.classList.remove("sp-hidden");
-    });
-
-    staffLoginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      staffLoginError.textContent = "";
-      try {
-        await signInWithEmailAndPassword(
-          auth,
-          document.getElementById("staffLoginEmail").value.trim(),
-          document.getElementById("staffLoginPassword").value
-        );
-      } catch (err) {
-        staffLoginError.textContent = "লগইন ব্যর্থ হয়েছে: ইমেইল বা পাসওয়ার্ড সঠিক নয়।";
-      }
-    });
-
-    document.getElementById("spLogoutBtn").addEventListener("click", async () => {
-      await signOut(auth);
-      modalBackdrop.classList.remove("open");
-    });
-
-    document.querySelectorAll(".sp-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".sp-tab").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("spOrdersTab").classList.add("sp-hidden");
-        document.getElementById("spRecordsTab").classList.add("sp-hidden");
-        document.getElementById(btn.dataset.spTab).classList.remove("sp-hidden");
-      });
-    });
-
-    onAuthStateChanged(auth, async (user) => {
-      currentUser = user;
-      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
-      if (unsubRecords) { unsubRecords(); unsubRecords = null; }
-
-      if (!user) {
-        floatNotif.style.display = "none";
-        loginCard.classList.remove("sp-hidden");
-        dashboardPanel.classList.add("sp-hidden");
-        return;
-      }
-
-      document.getElementById("spUserEmailDisplay").textContent = user.email;
-
-      try {
-        const userDoc = await getDoc(doc(db, "users", user.uid));
-        currentUserRole = userDoc.exists() && userDoc.data().role === "admin" ? "admin" : "staff";
-      } catch {
-        currentUserRole = "staff";
-      }
-
-      const roleBadge = document.getElementById("spUserRoleBadge");
-      roleBadge.textContent = currentUserRole.toUpperCase();
-      roleBadge.classList.toggle("admin", currentUserRole === "admin");
-
-      if (modalBackdrop.classList.contains("open")) {
-        loginCard.classList.add("sp-hidden");
-        dashboardPanel.classList.remove("sp-hidden");
-      }
-
-      startAuthenticatedListeners();
-    });
-
-    function startAuthenticatedListeners() {
-      const ordersQuery = query(collection(db, "software_orders"), orderBy("createdAt", "desc"));
-      unsubOrders = onSnapshot(ordersQuery, (snapshot) => {
-        allOrders = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-        renderOrders();
-      });
-
-      const recordsQuery = query(collection(db, "general_records"), orderBy("createdAt", "desc"));
-      unsubRecords = onSnapshot(recordsQuery, (snapshot) => {
-        const records = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-        document.getElementById("spStatTotalRecords").textContent = records.length;
-        renderRecords(records);
-      });
-    }
-
-    function renderOrders() {
-      const listEl = document.getElementById("spOrdersList");
-      const unseenOrders = allOrders.filter((o) => o.isSeen === false || o.status === "new");
-
-      document.getElementById("spStatTotalOrders").textContent = allOrders.length;
-      document.getElementById("spStatNewOrders").textContent = unseenOrders.length;
-
-      // Floating notification only visible when logged in as admin/staff and there are unseen orders
-      if (currentUser && unseenOrders.length > 0) {
-        floatNotif.style.display = "flex";
-        notifCountEl.textContent = unseenOrders.length;
-      } else {
-        floatNotif.style.display = "none";
-      }
-
-      const banner = document.getElementById("spNewOrderBanner");
-      if (unseenOrders.length > 0) {
-        banner.style.display = "flex";
-        document.getElementById("spNewOrderBannerText").textContent =
-          `🔔 আপনার ${unseenOrders.length}টি নতুন সফটওয়্যার অর্ডার এসেছে!`;
-      } else {
-        banner.style.display = "none";
-      }
-
-      if (allOrders.length === 0) {
-        listEl.innerHTML = `<div class="sp-card">এখনো কোনো সফটওয়্যার অর্ডার আসেনি।</div>`;
-        return;
-      }
-
-      listEl.innerHTML = allOrders
-        .map((order) => {
-          const isNew = order.isSeen === false || order.status === "new";
-          const dateText = order.createdAt?.toDate
-            ? order.createdAt.toDate().toLocaleString("bn-BD")
-            : "এইমাত্র";
-
-          const budgetHtml =
-            currentUserRole === "admin"
-              ? `<div><strong>Budget:</strong> ${order.budget || "N/A"}</div>`
-              : "";
-
-          const deleteBtnHtml =
-            currentUserRole === "admin"
-              ? `<button type="button" class="sp-btn sp-btn-danger" onclick="spDeleteOrder('${order.id}')">Delete</button>`
-              : "";
-
-          return `
-            <div class="sp-card ${isNew ? "unseen" : ""}">
-              <div class="sp-head">
-                <div>
-                  <strong style="font-size:15px;">${order.companyName || "No Company"}</strong>
-                  <span style="opacity:0.75;">(${order.customerName || "Unknown"})</span>
-                  ${isNew ? `<span class="sp-badge-new">NEW ORDER</span>` : ""}
-                </div>
-                <small style="opacity:0.7;">${dateText}</small>
-              </div>
-              <div class="sp-meta">
-                <div><strong>Phone:</strong> <a href="tel:${order.customerPhone}" style="color:#38bdf8;">${order.customerPhone || ""}</a></div>
-                <div><strong>Business:</strong> ${order.businessType || ""}</div>
-                <div><strong>Software:</strong> ${order.softwareType || ""}</div>
-                <div><strong>Delivery:</strong> ${order.deliveryTime || "Flexible"}</div>
-                ${budgetHtml}
-              </div>
-              <div style="font-size:13px; background:rgba(0,0,0,0.25); padding:10px; border-radius:10px;">
-                <strong>Requirements:</strong> ${order.requirements || ""}
-              </div>
-              <div class="sp-actions">
-                <select onchange="spUpdateOrderStatus('${order.id}', this.value)" style="max-width:165px; padding:7px;">
-                  <option value="new" ${order.status === "new" ? "selected" : ""}>New</option>
-                  <option value="contacted" ${order.status === "contacted" ? "selected" : ""}>Contacted</option>
-                  <option value="in_progress" ${order.status === "in_progress" ? "selected" : ""}>In Progress</option>
-                  <option value="completed" ${order.status === "completed" ? "selected" : ""}>Completed</option>
-                </select>
-                ${isNew ? `<button type="button" class="sp-btn sp-btn-ghost" onclick="spMarkOrderSeen('${order.id}')">দেখা হয়েছে</button>` : ""}
-                ${deleteBtnHtml}
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    function renderRecords(records) {
-      const listEl = document.getElementById("spRecordsList");
-      if (records.length === 0) {
-        listEl.innerHTML = `<div class="sp-card">কোনো সাধারণ তথ্য সংরক্ষিত নেই।</div>`;
-        return;
-      }
-
-      listEl.innerHTML = records
-        .map((rec) => {
-          const dateText = rec.createdAt?.toDate
-            ? rec.createdAt.toDate().toLocaleString("bn-BD")
-            : "এইমাত্র";
-          const deleteBtn =
-            currentUserRole === "admin"
-              ? `<button type="button" class="sp-btn sp-btn-danger" onclick="spDeleteRecord('${rec.id}')">Delete</button>`
-              : "";
-
-          return `
-            <div class="sp-card">
-              <div class="sp-head">
-                <div><strong>${rec.title}</strong> <span class="sp-role-badge">${rec.category || "Info"}</span></div>
-                <small style="opacity:0.7;">${dateText}</small>
-              </div>
-              <p style="font-size:13px; margin:6px 0;">${rec.details}</p>
-              ${rec.phone ? `<div style="font-size:12px; opacity:0.8;">Phone: ${rec.phone}</div>` : ""}
-              <div class="sp-actions">${deleteBtn}</div>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    document.getElementById("spGeneralRecordForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
-      await addDoc(collection(db, "general_records"), {
-        title: document.getElementById("spRecTitle").value.trim(),
-        category: document.getElementById("spRecCategory").value,
-        phone: document.getElementById("spRecPhone").value.trim(),
-        details: document.getElementById("spRecDetails").value.trim(),
-        createdBy: currentUser.email || "",
-        createdAt: serverTimestamp()
-      });
-      e.target.reset();
-    });
-
-    window.spMarkOrderSeen = async (id) => {
-      if (!currentUser) return;
-      await updateDoc(doc(db, "software_orders", id), { isSeen: true });
-    };
-
-    window.spUpdateOrderStatus = async (id, status) => {
-      if (!currentUser) return;
-      await updateDoc(doc(db, "software_orders", id), { status, isSeen: true });
-    };
-
-    window.spDeleteOrder = async (id) => {
-      if (!currentUser || currentUserRole !== "admin") return;
-      if (confirm("অর্ডারটি ডিলিট করতে চান?")) {
-        await deleteDoc(doc(db, "software_orders", id));
-      }
-    };
-
-    window.spDeleteRecord = async (id) => {
-      if (!currentUser || currentUserRole !== "admin") return;
-      if (confirm("তথ্যটি ডিলিট করতে চান?")) {
-        await deleteDoc(doc(db, "general_records", id));
-      }
-    };
-
-    document.getElementById("spMarkAllSeenBtn").addEventListener("click", async () => {
-      if (!currentUser) return;
-      const unseen = allOrders.filter((o) => o.isSeen === false || o.status === "new");
-      for (const item of unseen) {
-        await updateDoc(doc(db, "software_orders", item.id), { isSeen: true });
-      }
-    });
-  </script>
-
-  <!-- SOFTWARE ORDER LANGUAGE -->
-  <script>
-    const englishBtn = document.getElementById("englishBtn");
-    const banglaBtn = document.getElementById("banglaBtn");
-    const orderKicker = document.getElementById("orderKicker");
-    const orderTitle = document.getElementById("orderTitle");
-    const orderSubtitle = document.getElementById("orderSubtitle");
-    const languageLabel = document.getElementById("languageLabel");
-    const introTitle = document.getElementById("introTitle");
-    const introText = document.getElementById("introText");
-    const pointOne = document.getElementById("pointOne");
-    const pointTwo = document.getElementById("pointTwo");
-    const pointThree = document.getElementById("pointThree");
-    const nameLabel = document.getElementById("nameLabel");
-    const phoneLabel = document.getElementById("phoneLabel");
-    const emailLabel = document.getElementById("emailLabel");
-    const companyLabel = document.getElementById("companyLabel");
-    const businessTypeLabel = document.getElementById("businessTypeLabel");
-    const softwareTypeLabel = document.getElementById("softwareTypeLabel");
-    const requirementsLabel = document.getElementById("requirementsLabel");
-    const budgetLabel = document.getElementById("budgetLabel");
-    const deliveryLabel = document.getElementById("deliveryLabel");
-    const additionalLabel = document.getElementById("additionalLabel");
-    const submitOrderBtn = document.getElementById("submitOrderBtn");
-
-    const customerName = document.getElementById("customerName");
-    const customerPhone = document.getElementById("customerPhone");
-    const customerEmail = document.getElementById("customerEmail");
-    const softwareOrderForm = document.getElementById("softwareOrderForm");
-    const orderReplyTo = document.getElementById("orderReplyTo");
-
-    softwareOrderForm.addEventListener("submit", function () {
-      orderReplyTo.value = customerEmail.value;
-    });
-
-    const companyName = document.getElementById("companyName");
-    const softwareType = document.getElementById("softwareType");
-    const requirements = document.getElementById("requirements");
-    const budget = document.getElementById("budget");
-    const additionalInfo = document.getElementById("additionalInfo");
-
-    const businessTypeDefault = document.getElementById("businessTypeDefault");
-    const businessRetail = document.getElementById("businessRetail");
-    const businessWholesale = document.getElementById("businessWholesale");
-    const businessManufacturing = document.getElementById("businessManufacturing");
-    const businessService = document.getElementById("businessService");
-    const businessRestaurant = document.getElementById("businessRestaurant");
-    const businessOther = document.getElementById("businessOther");
-
-    const deliveryDefault = document.getElementById("deliveryDefault");
-    const delivery15 = document.getElementById("delivery15");
-    const delivery30 = document.getElementById("delivery30");
-    const delivery45 = document.getElementById("delivery45");
-    const delivery60 = document.getElementById("delivery60");
-    const deliveryFlexible = document.getElementById("deliveryFlexible");
-
-    function setLanguage(language) {
-      if (language === "bn") {
-        document.documentElement.lang = "bn";
-        orderKicker.textContent = "সফটওয়্যার অর্ডার";
-        orderTitle.innerHTML = "আপনার প্রয়োজনের <span>সফটওয়্যার?</span>";
-        orderSubtitle.textContent = "আপনার প্রয়োজনীয়তা আমাদের জানান। আমাদের টিম আপনার সঙ্গে যোগাযোগ করবে।";
-        languageLabel.textContent = "ভাষা:";
-        introTitle.textContent = "M Tech থেকে সফটওয়্যার অর্ডার করুন";
-        introText.textContent = "আপনার ব্যবসা ও সফটওয়্যারের প্রয়োজনীয়তা আমাদের জানান। আমাদের টিম আপনার অনুরোধ পর্যালোচনা করে আপনার সঙ্গে যোগাযোগ করবে।";
-        pointOne.textContent = "কাস্টম সফটওয়্যার সমাধান";
-        pointTwo.textContent = "ব্যবসা ব্যবস্থাপনা সিস্টেম";
-        pointThree.textContent = "রেসপন্সিভ ওয়েব অ্যাপ্লিকেশন";
-        nameLabel.textContent = "আপনার নাম *";
-        phoneLabel.textContent = "মোবাইল নম্বর *";
-        emailLabel.textContent = "ইমেইল";
-        companyLabel.textContent = "প্রতিষ্ঠান / ব্যবসার নাম *";
-        businessTypeLabel.textContent = "ব্যবসার ধরন *";
-        businessTypeDefault.textContent = "ব্যবসার ধরন নির্বাচন করুন";
-        businessRetail.textContent = "খুচরা ব্যবসা";
-        businessWholesale.textContent = "পাইকারি ব্যবসা";
-        businessManufacturing.textContent = "উৎপাদন ব্যবসা";
-        businessService.textContent = "সেবা ব্যবসা";
-        businessRestaurant.textContent = "রেস্টুরেন্ট / খাদ্য ব্যবসা";
-        businessOther.textContent = "অন্যান্য";
-        softwareTypeLabel.textContent = "কী ধরনের সফটওয়্যার প্রয়োজন? *";
-        requirementsLabel.textContent = "প্রয়োজনীয় ফিচারগুলো লিখুন *";
-        budgetLabel.textContent = "আনুমানিক বাজেট";
-        deliveryLabel.textContent = "কত দিনের মধ্যে চান?";
-        deliveryDefault.textContent = "সময় নির্বাচন করুন";
-        delivery15.textContent = "১৫ দিন";
-        delivery30.textContent = "৩০ দিন";
-        delivery45.textContent = "৪৫ দিন";
-        delivery60.textContent = "৬০ দিন";
-        deliveryFlexible.textContent = "সময় নিয়ে নমনীয়";
-        additionalLabel.textContent = "অতিরিক্ত তথ্য";
-        submitOrderBtn.innerHTML = "অর্ডার পাঠান <span>→</span>";
-
-        customerName.placeholder = "আপনার পূর্ণ নাম লিখুন";
-        customerPhone.placeholder = "01XXXXXXXXX";
-        customerEmail.placeholder = "আপনার ইমেইল লিখুন";
-        companyName.placeholder = "আপনার প্রতিষ্ঠানের নাম";
-        softwareType.placeholder = "যেমন: POS, Inventory, Business Management";
-        requirements.placeholder = "আপনার সফটওয়্যারে কী কী ফিচার প্রয়োজন তা বিস্তারিত লিখুন...";
-        budget.placeholder = "যেমন: ৳50,000";
-        additionalInfo.placeholder = "অন্য কোনো তথ্য থাকলে লিখুন...";
-
-        banglaBtn.classList.add("active");
-        englishBtn.classList.remove("active");
-      } else {
-        document.documentElement.lang = "en";
-        orderKicker.textContent = "SOFTWARE ORDER";
-        orderTitle.innerHTML = "Need custom <span>software?</span>";
-        orderSubtitle.textContent = "Tell us about your requirements and our team will get in touch with you.";
-        languageLabel.textContent = "Language:";
-        introTitle.textContent = "Order Software from M Tech";
-        introText.textContent = "Tell us about your business and software requirements. Our team will review your request and contact you.";
-        pointOne.textContent = "Custom software solutions";
-        pointTwo.textContent = "Business management systems";
-        pointThree.textContent = "Responsive web applications";
-        nameLabel.textContent = "Your Name *";
-        phoneLabel.textContent = "Phone Number *";
-        emailLabel.textContent = "Email";
-        companyLabel.textContent = "Company / Business Name *";
-        businessTypeLabel.textContent = "Business Type *";
-        businessTypeDefault.textContent = "Select business type";
-        businessRetail.textContent = "Retail Business";
-        businessWholesale.textContent = "Wholesale Business";
-        businessManufacturing.textContent = "Manufacturing";
-        businessService.textContent = "Service Business";
-        businessRestaurant.textContent = "Restaurant / Food Business";
-        businessOther.textContent = "Other";
-        softwareTypeLabel.textContent = "What type of software do you need? *";
-        requirementsLabel.textContent = "Required Features *";
-        budgetLabel.textContent = "Estimated Budget";
-        deliveryLabel.textContent = "When do you need it?";
-        deliveryDefault.textContent = "Select time";
-        delivery15.textContent = "15 Days";
-        delivery30.textContent = "30 Days";
-        delivery45.textContent = "45 Days";
-        delivery60.textContent = "60 Days";
-        deliveryFlexible.textContent = "Flexible";
-        additionalLabel.textContent = "Additional Information";
-        submitOrderBtn.innerHTML = "Submit Software Order <span>→</span>";
-
-        customerName.placeholder = "Enter your full name";
-        customerPhone.placeholder = "01XXXXXXXXX";
-        customerEmail.placeholder = "Enter your email";
-        companyName.placeholder = "Enter your company name";
-        softwareType.placeholder = "e.g. POS, Inventory, Business Management";
-        requirements.placeholder = "Tell us what features you need...";
-        budget.placeholder = "e.g. ৳50,000";
-        additionalInfo.placeholder = "Anything else you would like to tell us?";
-
-        englishBtn.classList.add("active");
-        banglaBtn.classList.remove("active");
-      }
-    }
-
-    englishBtn.addEventListener("click", function () { setLanguage("en"); });
-    banglaBtn.addEventListener("click", function () { setLanguage("bn"); });
-    setLanguage("en");
-  </script>
-
+<div class="job-ticker-bar" id="jobTickerBar">
+<span class="ticker-badge">নিয়োগ</span>
+<div class="ticker-track">
+<span id="jobTickerText">
+</span>
+</div>
+<span class="ticker-cta">আবেদন করুন →</span>
+</div>
+<header class="app-header">
+<div class="header-inner single-header">
+<div class="brand" id="brandHomeBtn">
+<div class="brand-logo-wrap">
+<div class="brand-logo">তা</div>
+</div>
+<div class="brand-text">
+<strong>টাটকা বাজার</strong>
+<small>A Brand of M-Tech • খুলনা বিভাগ</small>
+</div>
+</div>
+<button class="loc-pill" id="headerLocationBtn">📍 <span id="headerLocationText">কেশবপুর, যশোর</span> ▾</button>
+<div class="header-actions">
+<button class="hdr-btn hdr-staff" id="openPortalBtn">🏢 অফিস</button>
+<button class="hdr-btn" id="openCustomerAuthBtn">👤 <span id="headerUserLabel">ওয়ালেট / প্রোফাইল</span>
+</button>
+<button class="hdr-cart" id="headerCartBtn">🛒 কার্ট <span id="headerCartCount">০</span>
+</button>
+</div>
+</div>
+</header>
+<section class="hero-compact" id="mainHero">
+<div class="hero-content">
+<span class="hero-badge">খুলনা বিভাগের ডিজিটাল বাজার ও ডেলিভারি</span>
+<h1>ঘরে বসেই টাটকা বাজার, যেকোনো পণ্য ডেলিভারি</h1>
+<p>BBS অনুযায়ী সঠিক লোকেশন • ওজন ও দূরত্ব অনুযায়ী স্বচ্ছ চার্জ • ওয়ালেটে হিসাব</p>
+</div>
+<div class="service-switcher">
+<button class="svc-card active" id="modeShopBtn">
+<span class="svc-icon">🛒</span>
+<span>
+<strong>বাজার করুন</strong>
+<small>দাম দেখে কিনুন</small>
+</span>
+</button>
+<button class="svc-card" id="modeCustomBtn">
+<span class="svc-icon">✍️</span>
+<span>
+<strong>লিখে অর্ডার করুন</strong>
+<small>ফর্দ লিখে পাঠান</small>
+</span>
+</button>
+<button class="svc-card" id="modeParcelBtn">
+<span class="svc-icon">📦</span>
+<span>
+<strong>যেকোনো পণ্য ডেলিভারি</strong>
+<small>পার্সেল পাঠান</small>
+</span>
+</button>
+<button class="svc-card" id="modeOrdersBtn">
+<span class="svc-icon">📋</span>
+<span>
+<strong>আমার অর্ডার ও চ্যাট</strong>
+<small>ট্র্যাক + অভিযোগ</small>
+</span>
+</button>
+<button class="svc-card" id="modeAccountBtn">
+<span class="svc-icon">👛</span>
+<span>
+<strong>নিবন্ধন ও ওয়ালেট</strong>
+<small>ব্যালেন্স দেখুন</small>
+</span>
+</button>
+</div>
+</section>
+<main class="app-main">
+<section class="view-section show" id="shopView">
+<div class="area-banner">
+<span>
+<span class="area-badge" id="shopAreaBadge">
+</span>
+<span class="tier-text" id="shopPricingTierText">
+</span>
+</span>
+<button class="btn-outline-sm" id="changeAreaInlineBtn">এলাকা বদলান</button>
+</div>
+<div class="shop-controls">
+<div class="search-wrap">🔍 <input id="q" placeholder="পণ্য খুঁজুন...">
+</div>
+<div class="cat-chips" id="catChips">
+</div>
+</div>
+<div class="products-grid" id="products">
+</div>
+</section>
+<section class="view-section" id="customOrderView">
+<div class="card-box">
+<div class="box-head">
+<h2>✍️ লিখে অর্ডার করুন</h2>
+<p>বাজারের তালিকা লিখুন, প্রতিনিধি ওজন ও বাজারদর যাচাই করে ফাইনাল বিল দিবেন।</p>
+</div>
+<label>বাজারের তালিকা *</label>
+<textarea id="custOrderListText" rows="4" placeholder="যেমন: আলু ২ কেজি, ডিম ১ হালি...">
+</textarea>
+<div class="form-grid-3">
+<div>
+<label>আনুমানিক ওজন</label>
+<input id="custOrderEstWeight" placeholder="যেমন: ৫ কেজি">
+</div>
+<div>
+<label>ডেলিভারির সময় *</label>
+<input type="datetime-local" id="custDeliveryTime">
+</div>
+<div>
+<label>নাম *</label>
+<input id="custOrderName">
+</div>
+</div>
+<div class="form-grid-3">
+<div>
+<label>মোবাইল *</label>
+<input id="custOrderPhone">
+</div>
+<div>
+<label>ওয়ার্ড / গ্রাম</label>
+<select id="custWardDropdown">
+</select>
+<input id="custWard" placeholder="ওয়ার্ড">
+</div>
+<div>
+<label>বিস্তারিত ঠিকানা *</label>
+<input id="custDetails">
+</div>
+</div>
+<div class="form-grid-4">
+<div>
+<label>বিভাগ</label>
+<select id="custDiv">
+<option value="খুলনা">খুলনা</option>
+</select>
+</div>
+<div>
+<label>জেলা</label>
+<select id="custDist">
+</select>
+</div>
+<div>
+<label>উপজেলা</label>
+<select id="custUpa">
+</select>
+</div>
+<div>
+<label>ধরন</label>
+<select id="custAreaType">
+<option value="ইউনিয়ন">ইউনিয়ন</option>
+<option value="পৌরসভা">পৌরসভা</option>
+<option value="সিটি কর্পোরেশন">সিটি কর্পোরেশন</option>
+</select>
+</div>
+</div>
+<div class="form-grid-2">
+<div>
+<label>এলাকা</label>
+<select id="custAreaName">
+</select>
+<input id="custManualArea" placeholder="এলাকা লিখুন">
+</div>
+<div>
+<label>পেমেন্ট</label>
+<select id="custPayMethod">
+<option value="COD">ডেলিভারিতে ক্যাশ</option>
+<option value="Wallet">টাটকা ওয়ালেট</option>
+<option value="bKash">bKash</option>
+<option value="Nagad">Nagad</option>
+<option value="Rocket">Rocket</option>
+<option value="Bank">Bank</option>
+</select>
+</div>
+</div>
+<div id="custPayGuideBox" class="pay-guide-box" hidden>
+</div>
+<div id="custTrxFields" hidden>
+<div class="form-grid-2">
+<input id="custPaySender" placeholder="প্রেরক নম্বর">
+<input id="custPayTrxId" placeholder="TrxID">
+</div>
+</div>
+<label class="inline-check">
+<input type="checkbox" id="custNegotiable"> চার্জ আলোচনা সাপেক্ষে</label>
+<label class="inline-check">
+<input type="checkbox" id="custIsPreOrder"> অগ্রিম অর্ডার</label>
+<label>নোট</label>
+<input id="custNote">
+<button class="btn-primary-lg" id="submitCustomOrderBtn" style="margin-top:12px">অর্ডার পাঠান</button>
+<button class="btn-outline-sm" id="useSavedAddrCustomBtn" hidden>সংরক্ষিত ঠিকানা ব্যবহার</button>
+<button class="btn-outline-sm" id="custUseGpsBtn">📍 GPS</button>
+<span id="custGpsDistanceText">
+</span>
+<p class="form-message" id="customOrderMsg">
+</p>
+<button id="goToCustomOrderBtn" hidden>
+</button>
+</div>
+</section>
+<section class="view-section" id="parcelView">
+<div class="card-box">
+<div class="box-head">
+<h2>📦 যেকোনো পণ্য ডেলিভারি</h2>
+<p>ওজন (প্যাকেজিংসহ) অনুযায়ী চার্জ। ১০০ কেজি / ২০ কিমির বাইরে আলোচনা সাপেক্ষে।</p>
+</div>
+<div class="form-grid-3">
+<div>
+<label>পণ্যের নাম *</label>
+<input id="dlProduct">
+</div>
+<div>
+<label>ওজন (প্যাকেজিংসহ) *</label>
+<input id="dlWeightKg" placeholder="যেমন: ৫ কেজি">
+</div>
+<div>
+<label>বাহন</label>
+<select id="dlVehicle">
+<option>ভ্যান</option>
+<option>মোটরসাইকেল</option>
+<option>অটো</option>
+<option>পিকআপ</option>
+</select>
+</div>
+</div>
+<p id="dlEstChargeBadge" class="hint-text">ওজন লিখলে আনুমানিক চার্জ দেখাবে</p>
+<div class="form-grid-2">
+<div>
+<label>সংগ্রহ - জেলা/উপজেলা</label>
+<div class="form-grid-3">
+<select id="dlPickupDiv">
+<option value="খুলনা">খুলনা</option>
+</select>
+<select id="dlPickupDist">
+</select>
+<select id="dlPickupUpa">
+</select>
+</div>
+<input id="dlPickupDetails" placeholder="সংগ্রহের ঠিকানা *">
+<input id="dlSenderName" placeholder="প্রেরকের নাম *">
+<input id="dlSenderPhone" placeholder="প্রেরকের মোবাইল *">
+</div>
+<div>
+<label>গন্তব্য - জেলা/উপজেলা</label>
+<div class="form-grid-3">
+<select id="dlDestDiv">
+<option value="খুলনা">খুলনা</option>
+</select>
+<select id="dlDestDist">
+</select>
+<select id="dlDestUpa">
+</select>
+</div>
+<input id="dlDestDetails" placeholder="গন্তব্যের ঠিকানা *">
+<input id="dlReceiverName" placeholder="গ্রহীতার নাম *">
+<input id="dlReceiverPhone" placeholder="গ্রহীতার মোবাইল *">
+</div>
+</div>
+<div class="form-grid-2">
+<div>
+<label>ডেলিভারির সময় *</label>
+<input type="datetime-local" id="dlTime">
+</div>
+<div>
+<label>নোট</label>
+<input id="dlNote">
+</div>
+</div>
+<button class="btn-primary-lg" id="submitDeliveryOnlyBtn" style="margin-top:12px">পার্সেল রিকুয়েস্ট পাঠান</button>
+<p id="deliveryOnlyMessage" class="form-message">
+</p>
+</div>
+</section>
+<section class="view-section" id="ordersView">
+<div class="card-box">
+<h2>📋 আমার বাজার অর্ডার</h2>
+<div id="myMarketOrdersList" class="stack-list">
+</div>
+</div>
+<div class="card-box">
+<h2>📦 আমার পার্সেল</h2>
+<div id="myParcelList" class="stack-list">
+</div>
+</div>
+<div class="card-box" id="complaintSection">
+<h2>⚠️ অভিযোগ / ভুল লোকেশন জানান</h2>
+<p class="muted-text">গ্রামের নাম ভুল থাকলে এখান থেকে জানান, অ্যাডমিন ঠিক করে দিবেন।</p>
+<div class="form-grid-3">
+<input id="cmpOrderNo" placeholder="অর্ডার নং (ঐচ্ছিক)">
+<input id="cmpPhone" placeholder="মোবাইল *">
+<select id="cmpType">
+<option>পণ্য সমস্যা</option>
+<option>ডেলিভারি দেরি</option>
+<option>ভুল লোকেশন / গ্রামের নাম ভুল</option>
+<option>দাম / বিল সমস্যা</option>
+<option>অন্যান্য</option>
+</select>
+</div>
+<textarea id="cmpDetails" rows="3" placeholder="বিবরণ লিখুন *">
+</textarea>
+<input type="file" id="cmpFile" accept="image/*">
+<div id="cmpImgPreview" class="img-preview-sm">
+</div>
+<button class="btn-primary-lg" id="submitComplaintBtn" style="margin-top:10px">অভিযোগ পাঠান</button>
+<p id="cmpMsg" class="form-message">
+</p>
+<div id="myComplaintsList" class="stack-list" style="margin-top:14px">
+</div>
+<button id="jumpToComplaintBtn" hidden>
+</button>
+</div>
+</section>
+<section class="view-section" id="accountView">
+<div class="card-box">
+<div class="box-head">
+<h2>👛 নিবন্ধন ও ওয়ালেট</h2>
+<p>সূত্র: <b>জমা + বোনাস + ক্যাশব্যাক − খরচ = ব্যালেন্স</b> • <span id="custCashbackBadge">
+</span>
+</p>
+</div>
+<div id="savedProfileCard" class="saved-profile-box" hidden>
+</div>
+<div id="customerWalletPanel" hidden>
+<p>ব্যালেন্স: <b id="custWalletBalanceText">৳০</b>
+</p>
+<div id="custWalletHistory" class="stack-list">
+</div>
+<div class="sub-panel">
+<h3>অগ্রিম জমা (Top-up)</h3>
+<div class="form-grid-3">
+<input id="topupAmount" type="number" placeholder="টাকা">
+<input id="topupSender" placeholder="প্রেরক নম্বর">
+<input id="topupTrxId" placeholder="TrxID">
+</div>
+<select id="topupMethod">
+<option value="bKash">bKash</option>
+<option value="Nagad">Nagad</option>
+<option value="Rocket">Rocket</option>
+<option value="Bank">Bank</option>
+</select>
+<div id="topupGuideBox" class="pay-guide-box" hidden>
+</div>
+<button class="btn-primary-sm" id="submitTopupBtn">টপ-আপ আবেদন</button>
+<p id="topupMsg" class="form-message">
+</p>
+</div>
+</div>
+<div class="form-grid-2">
+<input id="regName" placeholder="নাম *">
+<input id="regPhone" placeholder="মোবাইল *">
+</div>
+<div class="form-grid-4">
+<select id="regDiv">
+<option value="খুলনা">খুলনা</option>
+</select>
+<select id="regDist">
+</select>
+<select id="regUpa">
+</select>
+<select id="regAreaType">
+<option value="ইউনিয়ন">ইউনিয়ন</option>
+<option value="পৌরসভা">পৌরসভা</option>
+<option value="সিটি কর্পোরেশন">সিটি কর্পোরেশন</option>
+</select>
+</div>
+<div class="form-grid-3">
+<select id="regAreaName">
+</select>
+<input id="regManualArea" placeholder="এলাকা লিখুন">
+<input id="regWard" placeholder="ওয়ার্ড">
+<select id="regWardDropdown">
+</select>
+</div>
+<input id="regDetails" placeholder="বিস্তারিত ঠিকানা *">
+<button class="btn-primary-lg" id="saveCustomerProfileBtn" style="margin-top:10px">নিবন্ধন / আপডেট</button>
+<p id="registerMessage" class="form-message">
+</p>
+</div>
+</section>
+<section class="view-section" id="portalView">
+<div class="card-box">
+<div class="portal-topbar">
+<h2>🏢 অফিস</h2>
+<button class="btn-outline-sm" id="backToAppBtn">← অ্যাপে ফিরুন</button>
+</div>
+<div class="portal-tabs">
+<button class="ptab active" id="portalTabRep">🛒 বাজার প্রতিনিধি</button>
+<button class="ptab" id="portalTabOffice">🏢 অফিস ও হিসাব</button>
+<button class="ptab" id="portalTabHR">👥 HR</button>
+</div>
+<div id="repPortalBox">
+<div id="repAuthBox">
+<div class="auth-switch">
+<button class="btn-primary-sm" id="repLoginTabBtn">লগইন</button>
+<button class="btn-outline-sm" id="repRegTabBtn">নিবন্ধন</button>
+</div>
+<div id="repLoginForm">
+<input id="repLoginPhone" placeholder="মোবাইল">
+<input id="repLoginPin" placeholder="পিন">
+<button class="btn-primary-lg" id="repLoginBtn">লগইন</button>
+<p id="repLoginMsg" class="form-message">
+</p>
+</div>
+<div id="repRegForm" hidden>
+<div class="form-grid-2">
+<input id="repRegName" placeholder="নাম">
+<input id="repRegPhone" placeholder="মোবাইল">
+</div>
+<div class="form-grid-3">
+<select id="repRegDist">
+</select>
+<select id="repRegUpa">
+</select>
+<input id="repRegMarket" placeholder="বাজার">
+</div>
+<input id="repRegAddr" placeholder="ঠিকানা">
+<div class="form-grid-2">
+<input id="repRegNid" placeholder="NID">
+<input id="repRegPin" placeholder="৪ সংখ্যার পিন">
+</div>
+<button class="btn-primary-lg" id="repRegBtn">আবেদন পাঠান</button>
+<p id="repRegMsg" class="form-message">
+</p>
+</div>
+</div>
+<div id="repWorkspace" hidden>
+<p id="repWelcomeText">
+</p>
+<h3>অ্যাসাইন অর্ডার</h3>
+<div id="repAssignedOrdersList" class="stack-list">
+</div>
+<h3>পার্সেল</h3>
+<div id="repAssignedParcelsList" class="stack-list">
+</div>
+<h3>বাজার পণ্য</h3>
+<div id="repMarketProductsList" class="stack-list">
+</div>
+<div id="repEditProdBox" class="inline-editor" hidden>
+<h3 id="repEditProdName">
+</h3>
+<div class="form-grid-2">
+<input id="repEditProdCost" type="number" placeholder="ক্রয়মূল্য">
+<input id="repEditProdPrice" type="number" placeholder="বিক্রয়মূল্য">
+</div>
+<input type="file" id="repEditProdFile" accept="image/*">
+<div id="repEditProdPreview" class="img-preview-sm">
+</div>
+<button class="btn-primary-sm" id="repSaveProdBtn">সেভ</button>
+<button class="btn-outline-sm" id="repCancelProdBtn">বাতিল</button>
+<p id="repEditMsg">
+</p>
+</div>
+<button class="btn-danger-sm" id="repLogoutBtn">লগআউট</button>
+</div>
+</div>
+<div id="officePortalBox" hidden>
+<p class="muted-text">অফিস ও হিসাব: অ্যাডমিন + অ্যাকাউন্টস + সেটিংস। অ্যাডমিন পিন দিয়ে ঢুকুন।</p>
+<div id="adminAuthBox">
+<input id="adminPinInput" type="password" placeholder="অ্যাডমিন পিন (ডিফল্ট 1234)">
+<button class="btn-primary-lg" id="adminLoginBtn">অফিসে ঢুকুন</button>
+<p id="adminLoginMsg" class="form-message">
+</p>
+</div>
+<div id="adminWorkspace" hidden>
+<button class="btn-danger-sm" id="adminLogoutBtn">লগআউট</button>
+<div id="adminStatsGrid" class="stats-grid">
+</div>
+<div class="admin-subtabs">
+<button class="asub active" id="admTabOrders">অর্ডার</button>
+<button class="asub" id="admTabParcels">পার্সেল</button>
+<button class="asub" id="admTabProducts">পণ্য</button>
+<button class="asub" id="admTabReps">প্রতিনিধি</button>
+<button class="asub" id="admTabBiz">ব্যবসায়ী</button>
+<button class="asub" id="admTabAccounts">হিসাব</button>
+<button class="asub" id="admTabComplaints">অভিযোগ</button>
+<button class="asub" id="admTabSettings">সেটিংস</button>
+</div>
+<div class="adm-panel show" id="admPanelOrders">
+<div id="adminOrdersList" class="stack-list">
+</div>
+</div>
+<div class="adm-panel" id="admPanelParcels">
+<div id="adminDeliveryList" class="stack-list">
+</div>
+</div>
+<div class="adm-panel" id="admPanelProducts">
+<div class="sub-panel">
+<div id="adminCatList">
+</div>
+<div class="form-grid-2">
+<input id="admCatName" placeholder="ক্যাটাগরি">
+<input id="admCatEmoji" placeholder="ইমোজি">
+</div>
+<button class="btn-primary-sm" id="admCatSaveBtn">ক্যাটাগরি সেভ</button>
+<button class="btn-outline-sm" id="admCatCancelBtn" hidden>বাতিল</button>
+<p id="admCatMsg">
+</p>
+</div>
+<div class="form-grid-3">
+<input id="admProdName" placeholder="পণ্যের নাম">
+<select id="admProdCat">
+</select>
+<input id="admProdUnit" placeholder="একক (কেজি/লিটার)">
+</div>
+<div class="form-grid-3">
+<input id="admProdKgPerUnit" type="number" step="0.01" placeholder="প্রতি এককে কেজি">
+<input id="admProdCost" type="number" placeholder="ক্রয়মূল্য">
+<input id="admProdPrice" type="number" placeholder="বিক্রয়মূল্য">
+</div>
+<input id="admProdMarket" placeholder="বাজার">
+<input id="admProdImg" placeholder="ছবির লিংক">
+<input id="admProdEmoji" placeholder="ইমোজি">
+<input id="admProdNote" placeholder="নোট">
+<label class="inline-check">
+<input type="checkbox" id="admProdNegotiable"> আলোচনা সাপেক্ষে</label>
+<input type="file" id="admProdGalleryFile" accept="image/*">
+<input type="file" id="admProdCameraFile" accept="image/*">
+<span id="admProdFileName">
+</span>
+<div id="admProdImgPreview" class="img-preview-sm">
+</div>
+<button class="btn-primary-sm" id="admProdSaveBtn">পণ্য সেভ</button>
+<button class="btn-outline-sm" id="admProdCancelBtn" hidden>বাতিল</button>
+<p id="admProdMsg">
+</p>
+<div id="adminProductList" class="stack-list">
+</div>
+</div>
+<div class="adm-panel" id="admPanelReps">
+<div class="form-grid-3">
+<input id="admRepName" placeholder="নাম">
+<input id="admRepPhone" placeholder="মোবাইল">
+<input id="admRepPin" placeholder="পিন">
+</div>
+<div class="form-grid-3">
+<select id="admRepDist">
+</select>
+<select id="admRepUpa">
+</select>
+<input id="admRepMarket" placeholder="বাজার">
+</div>
+<button class="btn-primary-sm" id="admRepSaveBtn">প্রতিনিধি যোগ</button>
+<div id="repList" class="stack-list">
+</div>
+</div>
+<div class="adm-panel" id="admPanelBiz">
+<input id="bizFilterArea" placeholder="খুঁজুন...">
+<div class="form-grid-3">
+<input id="bizShop" placeholder="দোকান">
+<input id="bizOwner" placeholder="মালিক">
+<select id="bizCategory">
+<option>কাঁচাবাজার ও সবজি</option>
+<option>মুদি ও নিত্যপণ্য</option>
+<option>অন্যান্য</option>
+</select>
+</div>
+<div class="form-grid-3">
+<select id="bizDist">
+</select>
+<select id="bizUpa">
+</select>
+<input id="bizMarket" placeholder="বাজার">
+</div>
+<input id="bizAddr" placeholder="ঠিকানা">
+<input id="bizPhone" placeholder="মোবাইল">
+<button class="btn-primary-sm" id="bizSaveBtn">ব্যবসায়ী সেভ</button>
+<button class="btn-outline-sm" id="bizCancelBtn" hidden>বাতিল</button>
+<div id="bizList" class="stack-list">
+</div>
+</div>
+<div class="adm-panel" id="admPanelAccounts">
+<div id="accountsStatsGrid" class="stats-grid">
+</div>
+<div class="sub-panel">
+<h3>ওয়ালেট বোনাস দিন</h3>
+<input id="admWalletBonusAmt" type="number" placeholder="টাকা">
+<input id="admWalletBonusNote" placeholder="নোট">
+<button class="btn-primary-sm" id="admGiveWalletBonusBtn">বোনাস দিন</button>
+</div>
+<div id="adminTopupList" class="stack-list">
+</div>
+<div class="sub-panel">
+<h3>লেজার</h3>
+<div class="form-grid-4">
+<select id="accType">
+<option>আয়</option>
+<option>ব্যয়</option>
+</select>
+<input id="accSourceInput" placeholder="উৎস">
+<input id="accAmount" type="number" placeholder="টাকা">
+<input type="date" id="accDate">
+</div>
+<input id="accNote" placeholder="বিবরণ">
+<button class="btn-primary-sm" id="accSaveBtn">লেজারে যোগ</button>
+<p id="accMsg">
+</p>
+<div class="form-grid-2">
+<input type="date" id="accFilterDate">
+<select id="accFilterType">
+<option value="all">সব</option>
+<option>আয়</option>
+<option>ব্যয়</option>
+</select>
+</div>
+<button class="btn-outline-sm" id="accClearDateBtn">ফিল্টার মুছুন</button>
+<div id="accLedgerList" class="stack-list">
+</div>
+</div>
+</div>
+<div class="adm-panel" id="admPanelComplaints">
+<div id="adminComplaintsList" class="stack-list">
+</div>
+</div>
+<div class="adm-panel" id="admPanelSettings">
+<div class="form-grid-2">
+<input id="setTickerText" placeholder="টিকার লেখা">
+<input id="setBkashMerchant" placeholder="bKash">
+<input id="setNagadNo" placeholder="Nagad">
+<input id="setRocketNo" placeholder="Rocket">
+</div>
+<input id="setBankInfo" placeholder="ব্যাংক তথ্য">
+<div class="form-grid-3">
+<input id="setWelcomeBonus" type="number" placeholder="ওয়েলকাম বোনাস">
+<input id="setCashbackPct" type="number" placeholder="ক্যাশব্যাক %">
+<input id="setServiceCharge" type="number" placeholder="সার্ভিস চার্জ">
+</div>
+<div class="form-grid-2">
+<input id="setLateTime" type="time">
+<input id="setAdminPin" placeholder="অ্যাডমিন পিন">
+</div>
+<label class="inline-check">
+<input type="checkbox" id="setTickerActive"> টিকার চালু</label>
+<button class="btn-primary-sm" id="saveSettingsBtn">সেটিংস সেভ</button>
+<button class="btn-danger-sm" id="resetDemoDataBtn">ডেটা রিসেট</button>
+<p id="settingsMsg">
+</p>
+<div class="sub-panel">
+<h3>নীতিমালা যোগ করুন</h3>
+<div class="form-grid-2">
+<input id="admPolicyTitle" placeholder="শিরোনাম">
+<input id="admPolicyOrder" placeholder="ক্রমিক">
+</div>
+<textarea id="admPolicyBody" rows="2" placeholder="বিবরণ">
+</textarea>
+<button class="btn-primary-sm" id="admPolicySaveBtn">নীতিমালা সেভ</button>
+<button class="btn-outline-sm" id="admPolicyCancelBtn" hidden>বাতিল</button>
+<p id="admPolicyMsg">
+</p>
+<div id="admPolicyList" class="stack-list">
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="hrPortalBox" hidden>
+<p class="muted-text">HR: কর্মী, হাজিরা, বেতন, ছুটি ও ইনসেনটিভ। ছুটি: মাসে ১ দিন, সর্বোচ্চ জমা ১২ দিন, না নিলে টাকা। ইনসেনটিভ: মোট বিক্রয় + ডেলিভারি + নতুন কাস্টমার অনুযায়ী লাভের ৫%।</p>
+<div id="hrStatsGrid" class="stats-grid">
+</div>
+<div class="sub-panel">
+<h3>অনলাইন হাজিরা</h3>
+<input id="attStaffIdOrPhone" placeholder="EMP-101 বা মোবাইল">
+<label class="inline-check">
+<input type="checkbox" id="attCaptureGps"> GPS নিন</label>
+<button class="btn-primary-sm" id="attCheckInBtn">Check-In</button>
+<button class="btn-outline-sm" id="attCheckOutBtn">Check-Out</button>
+<p id="attSelfMsg">
+</p>
+<div id="attSelfHistoryList" class="stack-list">
+</div>
+</div>
+<div class="form-grid-3">
+<input id="hrEmpId" placeholder="EMP ID">
+<input id="hrName" placeholder="নাম">
+<select id="hrRole">
+<option>Founder & CEO</option>
+<option>Co-Founder & COO</option>
+<option>Delivery / Operations Manager</option>
+<option>Accounts & Finance Executive</option>
+<option>Digital Marketing & Sales</option>
+<option>বাজার প্রতিনিধি</option>
+</select>
+</div>
+<div class="form-grid-3">
+<input id="hrPhone" placeholder="মোবাইল">
+<input id="hrBasicSalary" type="number" placeholder="বেস">
+<input id="hrAllowance" type="number" placeholder="ভাতা">
+</div>
+<div class="form-grid-2">
+<input type="date" id="hrJoinDate">
+<select id="hrStatus">
+<option>সক্রিয়</option>
+<option>নিষ্ক্রিয়</option>
+</select>
+</div>
+<button class="btn-primary-sm" id="hrSaveBtn">কর্মী সেভ</button>
+<button class="btn-outline-sm" id="hrCancelBtn" hidden>বাতিল</button>
+<p id="hrMsg">
+</p>
+<div id="hrEmployeeList" class="stack-list">
+</div>
+<div id="hrPayBox" class="inline-editor" hidden>
+<h3 id="hrPayEmpTitle">
+</h3>
+<div class="form-grid-3">
+<input type="month" id="hrPayMonth">
+<input id="hrPayBaseTotal" type="number">
+<input id="hrPayBonus" type="number" placeholder="বোনাস">
+</div>
+<div class="form-grid-3">
+<input id="hrPayDeduction" type="number" placeholder="কাটা">
+<select id="hrPayMethod">
+<option>ক্যাশ</option>
+<option>bKash</option>
+<option>Bank</option>
+</select>
+<input id="hrPayNote" placeholder="নোট">
+</div>
+<p id="hrPayNetPreview">
+</p>
+<button class="btn-primary-sm" id="hrPayConfirmBtn">বেতন দিন</button>
+<button class="btn-outline-sm" id="hrPayCancelBtn">বাতিল</button>
+</div>
+<div class="sub-panel">
+<h3>বোনাস / জরিমানা / অগ্রিম</h3>
+<div class="form-grid-4">
+<select id="hrAdjEmp">
+</select>
+<select id="hrAdjType">
+<option>বোনাস</option>
+<option>জরিমানা</option>
+<option>অগ্রিম</option>
+</select>
+<input id="hrAdjAmount" type="number" placeholder="টাকা">
+<input type="date" id="hrAdjDate">
+</div>
+<input id="hrAdjReason" placeholder="কারণ">
+<button class="btn-primary-sm" id="hrAdjSaveBtn">সেভ</button>
+<p id="hrAdjMsg">
+</p>
+<div id="hrAdjList" class="stack-list">
+</div>
+</div>
+<div class="sub-panel">
+<h3>হাজিরা তালিকা</h3>
+<input type="date" id="hrAttDate">
+<div id="hrAttendanceList" class="stack-list">
+</div>
+<h3>চাকরির আবেদন</h3>
+<div id="hrJobAppsList" class="stack-list">
+</div>
+<h3>বেতন ইতিহাস</h3>
+<div id="hrPayrollHistory" class="stack-list">
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<section class="company-info-wrap" id="aboutSection">
+<div class="info-tabs-head">
+<h2>টাটকা বাজার — আমাদের সম্পর্কে</h2>
+<p>M-Tech এর একটি ব্র্যান্ড • খুলনা বিভাগ</p>
+</div>
+<div class="info-tab-bar" id="infoTabBar">
+<button class="itb active" data-itab="infoPanelAbout">আমাদের সম্পর্কে</button>
+<button class="itb" data-itab="infoPanelPolicies">নীতিমালা</button>
+<button class="itb" data-itab="infoPanelTeam">টিম</button>
+<button class="itb" data-itab="infoPanelContact">যোগাযোগ</button>
+</div>
+<div class="info-panel show" id="infoPanelAbout">
+<div class="info-cards-grid">
+<div class="info-card-modern">
+<h3>আমাদের লক্ষ্য</h3>
+<p>খুলনা বিভাগের প্রতিটি বাজার থেকে টাটকা পণ্য সঠিক ওজনে, সঠিক দামে, দ্রুত ডেলিভারি।</p>
+</div>
+<div class="info-card-modern">
+<h3>স্বচ্ছ হিসাব</h3>
+<p>ওয়ালেট: জমা + বোনাস + ক্যাশব্যাক − খরচ = ব্যালেন্স। কোনো লুকানো চার্জ নেই।</p>
+</div>
+</div>
+</div>
+<div class="info-panel" id="infoPanelPolicies">
+<ol class="accordion-grid" style="list-style:none">
+<li>১. সঠিক ওজন: প্যাকেজিংসহ ওজন গণনা হবে।</li>
+<li>২. সঠিক দাম: বাজারদর অনুযায়ী, অ্যাডমিন ডিসকাউন্ট বিলে দেখানো হবে।</li>
+<li>৩. ডেলিভারি চার্জ: ০-১ কিমি ১০ টাকা, ১.১-৪ কিমি ১৫ টাকা, ৪.১-৭ কিমি ২০ টাকা, ৭.১-১০ কিমি ৩০ টাকা, ১০.১-২০ কিমি ৪০ টাকা, ২০ কিমির বেশি আলোচনা সাপেক্ষে। ওজন: ১০ কেজি পর্যন্ত একই চার্জ, ১০-৩০ কেজি +১০ টাকা, ৩০-১০০ কেজি +২০ টাকা, ১০০ কেজির বেশি আলোচনা সাপেক্ষে।</li>
+<li>৪. অর্ডার বাতিল: ১০ মিনিটের মধ্যে বাতিল করা যাবে।</li>
+<li>৫. অর্ডার বাড়ানো: কেনাকাটা শুরুর আগে বাড়ানো যাবে, কমানো যাবে না।</li>
+<li>৬. পেমেন্ট: COD / ওয়ালেট / bKash / Nagad / Rocket / Bank। TrxID ছাড়া অনলাইন পেমেন্ট যাচাই হবে না।</li>
+<li>৭. ওয়ালেট: জমা + বোনাস + ক্যাশব্যাক − খরচ = ব্যালেন্স।</li>
+<li>৮. ক্যাশব্যাক: ডেলিভারি সম্পন্ন হলে সেটিংস অনুযায়ী ক্যাশব্যাক যোগ হবে।</li>
+<li>৯. অভিযোগ: অভিযোগ দিলে অ্যাডমিন উত্তর দিবেন, সমাধান হলে স্ট্যাটাস বদলাবে।</li>
+<li>১০. লোকেশন: BBS অনুযায়ী। ভুল থাকলে অভিযোগ / অ্যাডমিন এডিটে ঠিক হবে।</li>
+<li>১১. ছুটি: সাপ্তাহিক ছুটি নেই। মাসে ১ দিন ছুটি, সর্বোচ্চ ১২ দিন জমা, না নিলে টাকা পাবেন।</li>
+<li>১২. ইনসেনটিভ: মোট বিক্রয় + ডেলিভারি সংখ্যা + নতুন কাস্টমার অনুযায়ী লাভের ৫%, পরের মাসে আলাদাভাবে, ম্যানেজমেন্ট অনুমোদন সাপেক্ষে।</li>
+<li>১৩. হাজিরা: সকাল ৯:৩০ এর পর Check-In হলে বিলম্ব ধরা হবে। GPS ঐচ্ছিক।</li>
+<li>১৪. প্রতিনিধি: অনুমোদন ছাড়া লগইন হবে না। ক্যাশ সংগ্রহ করলে অফিসে জমা দিতে হবে।</li>
+<li>১৫. তথ্য সুরক্ষা: গ্রাহকের মোবাইল / ঠিকানা শুধু অর্ডার ও ডেলিভারির কাজে ব্যবহার হবে।</li>
+</ol>
+<ul id="customAdminPoliciesList">
+</ul>
+</div>
+<div class="info-panel" id="infoPanelTeam">
+<div class="info-cards-grid">
+<div class="info-card-modern team-card-ui">
+<div class="team-avatar">সু</div>
+<h3>সুমাইয়া আক্তার</h3>
+<p class="team-role">Founder & CEO</p>
+<a class="team-call" href="tel:+8801912751495">📞 01912-751495</a>
+</div>
+<div class="info-card-modern team-card-ui">
+<div class="team-avatar">জি</div>
+<h3>মোঃ জিনারুল ইসলাম</h3>
+<p class="team-role">Co-Founder & COO</p>
+<a class="team-call" href="tel:+8801911786336">📞 01911-786336</a>
+</div>
+<div class="info-card-modern team-card-ui">
+<div class="team-avatar">মা</div>
+<h3>শেখ মাহমুদ পারভেজ</h3>
+<p class="team-role">Delivery / Operations Manager</p>
+<a class="team-call" href="tel:+8801912709914">📞 01912-709914</a>
+</div>
+</div>
+</div>
+<div class="info-panel" id="infoPanelContact">
+<p>হেল্পলাইন: <a href="tel:+8801912709914">01912-709914</a> • কেশবপুর, যশোর, খুলনা বিভাগ</p>
+</div>
+</section>
+<div class="floating-cart" id="floatingCartBar" hidden>
+<div class="fc-info">
+<strong id="floatCount">
+</strong>
+<span id="floatWeight">
+</span>
+</div>
+<div>
+<span id="floatTotal">
+</span> <button class="fc-btn" id="openCartBtn">কার্ট দেখুন</button>
+</div>
+</div>
+<div class="modal-backdrop" id="locationModal" hidden>
+<div class="modal-card">
+<div class="modal-head">
+<h3>এলাকা নির্বাচন করুন</h3>
+<button class="modal-close" id="closeLocModalBtn">✕</button>
+</div>
+<div class="form-grid-2">
+<select id="locDiv">
+<option value="খুলনা">খুলনা</option>
+</select>
+<select id="locDist">
+</select>
+</div>
+<div class="form-grid-2">
+<select id="locUpa">
+</select>
+<select id="locAreaType">
+<option value="ইউনিয়ন">ইউনিয়ন</option>
+<option value="পৌরসভা">পৌরসভা</option>
+<option value="সিটি কর্পোরেশন">সিটি কর্পোরেশন</option>
+</select>
+</div>
+<select id="locAreaName">
+</select>
+<input id="locManualArea" placeholder="এলাকা লিখুন">
+<button class="btn-primary-lg" id="saveQuickLocBtn" style="margin-top:10px">এলাকা সেভ করুন</button>
+</div>
+</div>
+<div class="modal-backdrop" id="cartModal" hidden>
+<div class="modal-card modal-lg">
+<div class="modal-head">
+<h3>🛒 আপনার বাজারের তালিকা</h3>
+<button class="modal-close" id="closeCartBtn">✕</button>
+</div>
+<div id="cartItemsBox" class="cart-items-list">
+</div>
+<div class="cart-summary-box">
+<div class="sum-row">
+<span>পণ্যের মোট:</span>
+<b id="calcSubtotalText">
+</b>
+</div>
+<div class="sum-row">
+<span>দূরত্ব:</span>
+<b id="calcDistLabel">
+</b>
+</div>
+<div class="sum-row">
+<span>ওজন:</span>
+<b id="calcWeightLabel">
+</b>
+</div>
+<div class="sum-row">
+<span>ডেলিভারি:</span>
+<b id="calcDeliveryText">
+</b>
+</div>
+<div class="sum-row">
+<span>সার্ভিস:</span>
+<b id="calcServiceText">
+</b>
+</div>
+<div class="sum-row" id="calcAdminDiscountRow" hidden>
+<span>ডিসকাউন্ট:</span>
+<b id="calcDiscountText">
+</b>
+</div>
+<div class="sum-total">
+<span>সর্বমোট:</span>
+<b id="calcGrandTotalText">
+</b>
+</div>
+</div>
+<div class="form-grid-2">
+<input id="orderName" placeholder="নাম *">
+<input id="orderPhone" placeholder="মোবাইল *">
+</div>
+<div class="form-grid-4">
+<select id="chkDiv">
+<option value="খুলনা">খুলনা</option>
+</select>
+<select id="chkDist">
+</select>
+<select id="chkUpa">
+</select>
+<select id="chkAreaType">
+<option value="ইউনিয়ন">ইউনিয়ন</option>
+<option value="পৌরসভা">পৌরসভা</option>
+<option value="সিটি কর্পোরেশন">সিটি কর্পোরেশন</option>
+</select>
+</div>
+<div class="form-grid-2">
+<select id="chkAreaName">
+</select>
+<input id="chkManualArea" placeholder="এলাকা">
+</div>
+<div class="form-grid-2">
+<select id="chkWardDropdown">
+</select>
+<input id="chkWard" placeholder="ওয়ার্ড / গ্রাম">
+</div>
+<input id="chkDetails" placeholder="বিস্তারিত ঠিকানা *">
+<div class="form-grid-2">
+<input type="datetime-local" id="chkDeliveryTime">
+<select id="chkPayMethod">
+<option value="COD">ডেলিভারিতে ক্যাশ</option>
+<option value="Wallet">টাটকা ওয়ালেট</option>
+<option value="bKash">bKash</option>
+<option value="Nagad">Nagad</option>
+<option value="Rocket">Rocket</option>
+<option value="Bank">Bank</option>
+</select>
+</div>
+<div id="chkPayGuideBox" class="pay-guide-box" hidden>
+</div>
+<div id="chkTrxFields" hidden>
+<div class="form-grid-2">
+<input id="chkPaySender" placeholder="প্রেরক নম্বর">
+<input id="chkPayTrxId" placeholder="TrxID">
+</div>
+</div>
+<label class="inline-check">
+<input type="checkbox" id="chkIsPreOrder"> অগ্রিম অর্ডার</label>
+<input id="chkNote" placeholder="নোট">
+<button class="btn-outline-sm" id="useSavedAddrBtn" hidden>সংরক্ষিত ঠিকানা</button>
+<button class="btn-outline-sm" id="chkUseGpsBtn">📍 GPS</button>
+<span id="chkGpsDistanceText">
+</span>
+<button class="btn-primary-lg" id="placeOrderBtn" style="margin-top:10px">অর্ডার কনফার্ম করুন</button>
+<p id="orderMessage" class="form-message">
+</p>
+</div>
+</div>
+<div class="modal-backdrop" id="orderChatModal" hidden>
+<div class="modal-card">
+<div class="modal-head">
+<h3 id="chatModalTitle">চ্যাট</h3>
+<button class="modal-close" id="closeChatModalBtn">✕</button>
+</div>
+<div id="chatMessagesList" class="chat-thread">
+</div>
+<div class="chat-input-row">
+<input id="chatMsgInput" placeholder="মেসেজ লিখুন...">
+<button class="btn-primary-sm" id="sendChatMsgBtn">পাঠান</button>
+</div>
+</div>
+</div>
+<div class="modal-backdrop" id="jobApplyModal" hidden>
+<div class="modal-card">
+<div class="modal-head">
+<h3>চাকরির আবেদন</h3>
+<button class="modal-close" id="closeJobModalBtn">✕</button>
+</div>
+<p id="jobModalBannerText">
+</p>
+<input id="jobAppName" placeholder="নাম">
+<input id="jobAppPhone" placeholder="মোবাইল">
+<div class="form-grid-2">
+<select id="jobAppDist">
+</select>
+<select id="jobAppUpa">
+</select>
+</div>
+<select id="jobAppRole">
+<option>বাজার প্রতিনিধি</option>
+<option>ডেলিভারি রাইডার</option>
+<option>অন্যান্য</option>
+</select>
+<textarea id="jobAppExp" rows="2" placeholder="অভিজ্ঞতা">
+</textarea>
+<button class="btn-primary-lg" id="submitJobAppBtn">আবেদন পাঠান</button>
+<p id="jobAppMsg" class="form-message">
+</p>
+</div>
+</div>
+<footer class="app-footer">
+<p>© 2026 টাটকা বাজার — A Brand of M-Tech</p>
+<div class="footer-links">
+<a href="#" data-info-jump="infoPanelPolicies">নীতিমালা</a>
+<a href="#" id="footerComplaintLink">অভিযোগ</a>
+<a href="#" data-info-jump="infoPanelContact">যোগাযোগ</a>
+</div>
+<p>খুলনা বিভাগ • BBS লোকেশন • স্বচ্ছ হিসাব</p>
+</footer>
+<script src="locations.js?v=10">
+</script>
+<script type="module" src="app.js?v=10">
+</script>
 </body>
 </html>
